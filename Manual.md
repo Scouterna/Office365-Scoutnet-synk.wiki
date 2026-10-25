@@ -202,12 +202,6 @@ Exempel:
 "statisk_lista" = "Ja";
 ```
 
-[ledare-option-manual]: Manual#ledare_synk_option
-[scouter-option-manual]: Manual#scouter_synk_option
-[static-list-manual]: Manual#statisk_lista
-[ledare-option]: #ledare_synk_option
-[maillist-synk]: ../blob/master/MaillistSynk.ps1
-
 ## Rapport över obligatoriska moment
 
 Modulen stödjer att skicka en HTML-rapport till de adresser som anges i
@@ -241,3 +235,9 @@ Rapporten skickas en gång per period enligt
 `Weekly` (måndagar) eller `Daily`. För att hålla koll på om rapporten ska göras
 igen så behöver info om när senaste körningen sparas. [`MaillistSynk.ps1`][maillist-synk] har
 exempel på hur den informationen kan sparas.
+
+[ledare-option-manual]: Manual#ledare_synk_option
+[scouter-option-manual]: Manual#scouter_synk_option
+[static-list-manual]: Manual#statisk_lista
+[ledare-option]: #ledare_synk_option
+[maillist-synk]: ../blob/master/MaillistSynk.ps1
