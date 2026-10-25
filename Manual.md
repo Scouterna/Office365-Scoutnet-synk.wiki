@@ -40,7 +40,7 @@ I exempelfilen så är det några inställningar att ändra:
 - Ändra standardsignatur i `$conf.SignatureText` och `$conf.SignatureHtml`.
 - Ändra rubrik och text på välkomstbrev i `$conf.NewUserEmailSubject` och
   `$conf.NewUserEmailText`.
-    Välkomstbrevet skickas till medlemmes primära e-postadress i scouten.
+    Välkomstbrevet skickas till medlemmens primära e-postadress i scouten.
 - Ändra rubrik och test på informationsbrev i `$conf.NewUserInfoEmailSubject`
 och `$conf.NewUserInfoEmailText`.
     - Informationsbrevet skickas till användarens nya e-postadress.
@@ -50,6 +50,39 @@ och `$conf.NewUserInfoEmailText`.
 
 Synkronisering av Office 365 distributionsgrupper med e-postlistor i Scoutnet.
 Där en distributionsgrupp är kopplad till en e-postlista i Scoutnet.
+
+1. Logga in på office 365 adminkonsollen och skapa de distributions
+    listor du vill använda.
+    1. Typen ska vara `Distribution list` för att synkroniseringen ska fungera.
+        :warning: **Office365 grupper stöds ej**.
+    1. Namnet kan vara beskrivande, men skriv ett alias som är kort och bara har
+        **ASCII**  tecken i sig.
+
+1. I Scoutnet skapa `Fördefinierade listor` för distributions listorna.
+    T.ex. en lista för Spårare som är avsedd för att skicka brev till
+    scouternas föräldrar. För att synkroniseringen ska fungera smidigt skapar du
+    följande regler på varje lista. Regeln *ledare* hanteras av
+    [ledare_synk_option](Manual#ledare_synk_option). Övriga regler styrs av
+    [scouter_synk_option](Manual#scouter_synk_option).
+    - **Ledare:** Regel som matchar ledarna på avdelningen. Döp den till
+      *ledare*. Hur adresser synkroniseras styrs av
+      [ledare_synk_option](Manual#ledare_synk_option).
+    - **Assistenter:** Regel som matchar assistenterna på avdelningen.
+        Döp den till *assistenter*.
+        Hur adresser synkroniseras styrs av
+        [scouter_synk_option](Manual#scouter_synk_option).
+    - **Scouter:** Regel som matchar scouterna på avdelningen. Döp den till
+      *scouter*. Hur adresser synkroniseras styrs av
+      [scouter_synk_option](Manual#scouter_synk_option).
+
+    Regelnamnen behöver inte användas om du bara vill styra med
+    [scouter_synk_option](Manual#scouter_synk_option).
+
+1. Vill du låta scoutnet kunna styra vilka medlemmar som kommer med på
+   en lista så sätt listtypen till
+   [statisk_lista](Manual#statisk_lista). Då fungerar scoutnets inkluderande
+   och exkluderande regelhantering. Se [statisk_lista](Manual#statisk_lista)
+   för mer information.
 
 ### mailListSettings
 

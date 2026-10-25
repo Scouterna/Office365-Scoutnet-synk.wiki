@@ -1,11 +1,5 @@
 # Ny version
 
-- Uppdatera modulen genom att ladda ner och installera en ny version:
-
-```powershell
-Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
-```
-
 - Du hittar senaste versionen av modulen här:
 
   <https://www.powershellgallery.com/packages/Office365-Scoutnet-synk>
@@ -16,6 +10,19 @@ Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
   behöver göra något mer än att uppdatera modulen.
 - Du kan hålla dig uppdaterad med nya versioner genom att trycka på knappen
   **Watch** uppe till höger när du är inloggad på GitHub.
+
+## Uppdatera på dator
+
+- Uppdatera modulen genom att ladda ner och installera en ny version:
+
+```powershell
+Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
+```
+
+## Uppdatera på Azure
+
+Enklast är att använda `updateraAzureOffice365ScoutnetSync.ps1` som uppdatera alla
+moduler som behövs.
 
 ## Uppgradering till version 3 ifrån version 2
 
