@@ -6,43 +6,55 @@ Du kan med de här funktionerna synkronisera användarkonton med personer i
 Scoutnet som har en funktionärsroll samt synkronisera distributionslistor med
 e-postlistor i Scoutnet.
 
-Modulen `Office365-Scoutnet-synk` är tänkt att användas i [Microsoft Azure](Microsoft-Azure-Runbook),
+Modulen `Office365-Scoutnet-synk` är tänkt att användas i [Microsoft Azure][azure-runbook],
 och köras ifrån en runbook.
 
 Modulen går även att köra på en dator som har minst Powershell 7.6 installerad.
 
 Vid problem, fel, frågor eller tips på förbättringar eller fler funktioner
-som du saknar; lägg ett ärende under [Issues](../issues) eller mejla
+som du saknar; lägg ett ärende under [Issues][issues] eller mejla
 <karl.thoren@scouterna.se>.
 
 I bland kommer det ny funktionalitet, så håll utkik på en ny version genom
 att trycka på knappen **Watch** uppe till höger på sidan
 för att du kunna bli notifierad vid en ny version.
 
-Du kan ladda ner den senaste versionen via [releases/latest](../releases/latest)
+Du kan ladda ner den senaste versionen via [releases/latest][latest-release]
 och där kan du också ser vilken funktionalitet som är ny i respektive version.
 
-Eller via [www.powershellgallery.com/packages/Office365-Scoutnet-synk](https://www.powershellgallery.com/packages/Office365-Scoutnet-synk)
+Eller via [www.powershellgallery.com/packages/Office365-Scoutnet-synk][powershell-gallery]
 där senaste versionen alltid är publicerad.
 
 Wikin innehåller instruktioner för installation, konfiguration och användning.
 
 ## Microsoft Azure
 
-- [Microsoft Azure](Microsoft-Azure-Runbook)
+- [Microsoft Azure][azure-runbook]
 
 ## Manual
 
-- [Manual](Manual)
+- [Manual][manual]
 
 ## Hjälp
 
-- [Hjälp](Support)
-- [Ny version](Ny-version)
-- [Testkörning](Test)
+- [Hjälp][support]
+- [Ny version][new-version]
+- [Testkörning][test]
 
 ## Utveckling ock teknik
 
-- [Automatiserade tester](Automatiserade-tester)
-- [Anonymisera nedladdade JSON-filer](Anonymisera-nedladdade-JSON-filer)
-- [Tekniska förtydliganden](Teknik)
+- [Automatiserade tester][automated-tests]
+- [Anonymisera nedladdade JSON-filer][anonymize-json]
+- [Tekniska förtydliganden][technical-details]
+
+[azure-runbook]: Microsoft-Azure-Runbook
+[issues]: ../issues
+[latest-release]: ../releases/latest
+[powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
+[manual]: Manual
+[support]: Support
+[new-version]: Ny-version
+[test]: Test
+[automated-tests]: Automatiserade-tester
+[anonymize-json]: Anonymisera-nedladdade-JSON-filer
+[technical-details]: Teknik

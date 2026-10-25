@@ -2,9 +2,9 @@
 
 - Du hittar senaste versionen av modulen här:
 
-  <https://www.powershellgallery.com/packages/Office365-Scoutnet-synk>
+  [PowerShell Gallery][powershell-gallery]
 
-  <https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest>
+  [GitHub releases][latest-release]
 
   Där kan du se vilken funktionalitet som är ny i respektive version och om du
   behöver göra något mer än att uppdatera modulen.
@@ -21,8 +21,8 @@ Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
 
 ## Uppdatera på Azure
 
-Enklast är att använda `updateraAzureOffice365ScoutnetSync.ps1` som uppdatera alla
-moduler som behövs.
+Enklast är att använda [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script]
+som uppdatera alla moduler som behövs.
 
 ## Uppgradering till version 3 ifrån version 2
 
@@ -32,8 +32,8 @@ samråd med projektets modulmanifest. Om du redan använder en äldre installati
 bör du först kontrollera att Microsoft Graph-modulerna och
 `Office365-Scoutnet-synk` är kompatibla med varandra innan du uppgraderar.
 
-Enklast är att använda `updateraAzureOffice365ScoutnetSync.ps1` för att lägga
-till en ny `RuntimeEnvironment` i befintlig `AutomationAccount`. Skriptet
+Enklast är att använda [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script]
+för att lägga till en ny `RuntimeEnvironment` i befintlig `AutomationAccount`. Skriptet
 skapar `RuntimeEnvironment` `PowerShell-7.6-Office365-Scoutnet-synk` som sedan kan
 väljas för att köra runbooken i. Det här påverkar inte nuvarande miljö. Om en
 ny runbook skapas går det att växla mellan den gamla och den nya versionen.
@@ -67,3 +67,7 @@ kräver.
 för att logga in.
 - Modulen för att skicka e-post är bytt till `Send-MgUserMail`.
 Se slutet på exemplet för hur `Send-MgUserMail` används.
+
+[powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
+[latest-release]: https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest
+[updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1

@@ -4,8 +4,7 @@ Designen på Office365-Scoutnet-synk är att modulen är tänkt att köras ifrå
 en `runbook` i Microsoft Azure. Modulen har stöd för ManagedIdentity vilket är
 en förutsättning för att kunna automatisera i Microsoft Azure.
 
-För att använda [Microsoft Azure][azure-portal] måste en
-Subscription finnas.
+För att använda [Microsoft Azure][azure-portal] måste en Subscription finnas.
 [Microsoft Azure Sponsorship Subscription][azure-sponsorship]
 ingår när man får Microsoft Office 365 non-profit.
 
@@ -100,7 +99,7 @@ Standardpaketen anges uttryckligen till Az `15.1.0` och Azure CLI `2.77.0`.
 
 [azure-portal]: https://portal.azure.com/
 [azure-sponsorship]: https://nonprofit.microsoft.com/offers/azure
-[setup-azure]: ../setupAzure.ps1
+[setup-azure]: ../blob/master/setupAzure.ps1
 [powershell-install]: https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell?view=powershell-7.6
-[maillist-synk]: ../MaillistSynk.ps1
+[maillist-synk]: ../blob/master/MaillistSynk.ps1
 [manual]: Manual

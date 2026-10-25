@@ -62,26 +62,26 @@ Där en distributionsgrupp är kopplad till en e-postlista i Scoutnet.
     T.ex. en lista för Spårare som är avsedd för att skicka brev till
     scouternas föräldrar. För att synkroniseringen ska fungera smidigt skapar du
     följande regler på varje lista. Regeln *ledare* hanteras av
-    [ledare_synk_option](Manual#ledare_synk_option). Övriga regler styrs av
-    [scouter_synk_option](Manual#scouter_synk_option).
+    [ledare_synk_option][ledare-option-manual]. Övriga regler styrs av
+    [scouter_synk_option][scouter-option-manual].
     - **Ledare:** Regel som matchar ledarna på avdelningen. Döp den till
       *ledare*. Hur adresser synkroniseras styrs av
-      [ledare_synk_option](Manual#ledare_synk_option).
+      [ledare_synk_option][ledare-option-manual].
     - **Assistenter:** Regel som matchar assistenterna på avdelningen.
         Döp den till *assistenter*.
         Hur adresser synkroniseras styrs av
-        [scouter_synk_option](Manual#scouter_synk_option).
+        [scouter_synk_option][scouter-option-manual].
     - **Scouter:** Regel som matchar scouterna på avdelningen. Döp den till
       *scouter*. Hur adresser synkroniseras styrs av
-      [scouter_synk_option](Manual#scouter_synk_option).
+      [scouter_synk_option][scouter-option-manual].
 
     Regelnamnen behöver inte användas om du bara vill styra med
-    [scouter_synk_option](Manual#scouter_synk_option).
+    [scouter_synk_option][scouter-option-manual].
 
 1. Vill du låta scoutnet kunna styra vilka medlemmar som kommer med på
    en lista så sätt listtypen till
-   [statisk_lista](Manual#statisk_lista). Då fungerar scoutnets inkluderande
-   och exkluderande regelhantering. Se [statisk_lista](Manual#statisk_lista)
+   [statisk_lista][static-list-manual]. Då fungerar scoutnets inkluderande
+   och exkluderande regelhantering. Se [statisk_lista][static-list-manual]
    för mer information.
 
 ### mailListSettings
@@ -188,7 +188,7 @@ Exempel:
 Fältet `statisk_lista` används för att markera att listan är
 en statiskt konfigurerad lista i Scoutnet.
 Statiska listor i Scoutnet hanteras bara med reglerna ifrån
-[ledare_synk_option](#ledare_synk_option).
+[ledare_synk_option][ledare-option]
 
 Resultatet är att Scoutnets huvudlista används för att hämta adresserna för
 listan.
@@ -202,10 +202,16 @@ Exempel:
 "statisk_lista" = "Ja";
 ```
 
+[ledare-option-manual]: Manual#ledare_synk_option
+[scouter-option-manual]: Manual#scouter_synk_option
+[static-list-manual]: Manual#statisk_lista
+[ledare-option]: #ledare_synk_option
+[maillist-synk]: ../blob/master/MaillistSynk.ps1
+
 ## Rapport över obligatoriska moment
 
 Modulen stödjer att skicka en HTML-rapport till de adresser som anges i
-`$conf.MandatoryMomentReportRecipients` i `MaillistSynk.ps1`. Rapporten
+`$conf.MandatoryMomentReportRecipients` i [`MaillistSynk.ps1`][maillist-synk]. Rapporten
 innehåller
 separata avsnitt för **Trygga möten** (`pc_course_89`) och **Registerutdrag**
 (`latest_police_check`). Varje avsnitt visar en konfigurerbar beskrivning,
@@ -233,5 +239,5 @@ tas inte med.
 Rapporten skickas en gång per period enligt
 `$conf.MandatoryMomentReportFrequency`: `Monthly` (standard, endast den 1:a),
 `Weekly` (måndagar) eller `Daily`. För att hålla koll på om rapporten ska göras
-igen så behöver info om när senaste körningen sparas. `MaillistSynk.ps1` har
+igen så behöver info om när senaste körningen sparas. [`MaillistSynk.ps1`][maillist-synk] har
 exempel på hur den informationen kan sparas.
