@@ -38,9 +38,21 @@ I delen "Skapa credentials för Scoutnet API." lägg in dina API nycklar.
 
 ## Köra synkningen
 
-1. Starta en powershell instans. (Som din användare)
-1. Kör `$VerbosePreference = "Continue"` för att få utskrifter på konsollen.
-1. Kör `MaillistSynk_local.ps1` för att köra synkningen.
+1. Starta en powershell 7.6 instans. (Som din användare)
+1. Kör
+
+   ```powershell
+   $VerbosePreference = "Continue"
+   ```
+
+   för att få utskrifter på konsollen.
+1. Kör
+
+   ```powershell
+   MaillistSynk_local.ps1
+   ```
+
+   för att köra synkningen.
 
 ## Uppdateringar
 
