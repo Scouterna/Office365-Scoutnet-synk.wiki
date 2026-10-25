@@ -27,9 +27,10 @@ där senaste versionen alltid är publicerad.
 
 Wikin innehåller instruktioner för installation, konfiguration och användning.
 
-## Microsoft Azure
+## Sätta upp och köra synkning
 
-- [Microsoft Azure][azure-runbook]
+- [Använda Microsoft Azure][azure-runbook]
+- [Använda lokal dator][lokal-dator]
 
 ## Manual
 
@@ -58,3 +59,4 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
 [automated-tests]: Automatiserade-tester
 [anonymize-json]: Anonymisera-nedladdade-JSON-filer
 [technical-details]: Teknik
+[lokal-dator]: Körning-på-dator

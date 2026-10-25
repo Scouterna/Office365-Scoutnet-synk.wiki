@@ -29,22 +29,24 @@ på din dator. Skriptet skapar resurserna som behövs men inte själva runbooken
 
 ### Förutsättningar
 
-.1 Skapa konto i [Microsoft Azure][azure-portal].
-    .1 Var noga med att använda en `Domain admin` så att du kan dela ut rättigheter
+1. Skapa konto i [Microsoft Azure][azure-portal].
+    1. Var noga med att använda en `Domain admin` så att du kan dela ut rättigheter
        till andra användare i domänen senare.
-    .1 Koppla en subscription till domänens [Microsoft Azure][azure-portal].
-    .1 Gå in på [Microsoft Azure Sponsorship Subscription][azure-sponsorship]
+    1. Koppla en subscription till domänens [Microsoft Azure][azure-portal].
+    1. Gå in på [Microsoft Azure Sponsorship Subscription][azure-sponsorship]
        och följ instruktionerna.
-.1 I Scoutnet hämta API nycklarna för api/group/customlists samt
+1. I Scoutnet hämta API nycklarna för api/group/customlists samt
    api/group/memberlist som på sidan Webbkoppling.
    Skriptet kommer fråga efter de när det körs.
-.1 Installera [PowerShell 7.6][powershell-install]
-.1 Installera modulerna Az.Accounts, Az.Resources, Az.Automation och Microsoft.Graph.
+1. Installera [PowerShell 7.6][powershell-install]
+1. Installera modulerna Az.Accounts, Az.Resources, Az.Automation och Microsoft.Graph.
+
     ```powershell
     Install-Module -Name Az.Accounts, Az.Resources, Az.Automation `
         -Repository PSGallery -Scope CurrentUser
     Install-Module -Name Microsoft.Graph -Repository PSGallery -Scope CurrentUser
     ```
+
 När det här är klart kan skriptet köras.
 
 När det loggar in mot Azure ska du välja en användare som är "domänadmin".
@@ -79,7 +81,6 @@ Standardpaketen anges uttryckligen till Az `15.1.0` och Azure CLI `2.77.0`.
 
 1. I Azure automation skapa runbooken `MaillistSynk` för synkroniseringen.
     Typen ska vara `PowerShell` och `Runtime Environment` `PowerShell-7.6-Office365-Scoutnet-synk`.
-
 1. Kopiera koden från exemplet:
 
    [MaillistSynk.ps1][maillist-synk]
@@ -87,11 +88,8 @@ Standardpaketen anges uttryckligen till Az `15.1.0` och Azure CLI `2.77.0`.
 1. Ändra inställningarna så att de matchar scoutkårens Scoutnetprofil
    och Office 365. T.ex vilka listor som ska uppdateras.
    Se [manualen][manual] för information.
-
 1. Prova att köra `MaillistSynk`.
-
 1. När `MaillistSynk` fungerar publicera runbooken.
-
 1. Azure automation under `Shared Resources`, skapa en `schedule` för att
     regelbundet köra MaillistSynk.
     1. Rekommendationen är att köra nattetid (kl 3 eller 4), då det kan ta en
