@@ -24,6 +24,24 @@ Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
 Enklast är att använda [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script]
 som uppdatera alla moduler som behövs.
 
+## Uppgradering till version 3.1 (Microsoft 365-grupper och Teams)
+
+Version 3.1.0 innehåller funktionen `Update-SNMicrosoft365Group`, se
+[Manual][manual-groups]. Modulen kräver nu även `Microsoft.Graph.Teams`, och
+Teams-team kräver Graph-behörigheten `Team.Create`.
+
+- På Azure: kör [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script].
+  Skriptet importerar de nya modulerna och lägger till de behörigheter som
+  saknas för den hanterade identiteten. Befintliga behörigheter rörs inte.
+  Det kräver att du kör det lokalt med modulerna `Microsoft.Graph.Authentication`
+  och `Microsoft.Graph.Applications` (skriptet kräver dem alltid, även med
+  `-SkipPermissionUpdate`) samt ett konto som får tilldela
+  appbehörigheter. Använd parametern `-SkipPermissionUpdate` om du inte vill att
+  behörigheterna ska ändras.
+- På dator: uppdatera modulen. Vid inloggning med `Connect-SnSOffice365`
+  behöver `Team.Create` godkännas om du använder Teams-team.
+- Funktionen gör ingenting förrän `Microsoft365GroupSettings` har konfigurerats.
+
 ## Uppgradering till version 3 ifrån version 2
 
 Version 3 av `Office365-Scoutnet-synk` kräver att den körs i en Azure Automation
@@ -69,5 +87,6 @@ för att logga in.
 Se slutet på exemplet för hur `Send-MgUserMail` används.
 
 [powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
+[manual-groups]: Manual#microsoft-365-grupper---synkronisering-med-scoutnet
 [latest-release]: https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest
 [updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1

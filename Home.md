@@ -3,8 +3,9 @@
 Synkronisering av Scoutnets e-postlistor till Office 365.
 
 Du kan med de här funktionerna synkronisera användarkonton med personer i
-Scoutnet som har en funktionärsroll samt synkronisera distributionslistor med
-e-postlistor i Scoutnet.
+Scoutnet som har en funktionärsroll, synkronisera distributionslistor med
+e-postlistor i Scoutnet samt skapa och synkronisera Microsoft 365-grupper och
+Teams-team utifrån Scoutnets maillistor och roller.
 
 Modulen `Office365-Scoutnet-synk` är tänkt att användas i [Microsoft Azure][azure-runbook],
 och köras ifrån en runbook.

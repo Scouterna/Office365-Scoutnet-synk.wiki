@@ -202,6 +202,267 @@ Exempel:
 "statisk_lista" = "Ja";
 ```
 
+#### source (rollbaserade distributionsgrupper)
+
+Utan `source` hämtas medlemmarna från en maillista i Scoutnet, som beskrivet
+ovan. Med `source` kan i stället ledarnas roller i Scoutnet styra gruppen, på
+samma sätt som för Microsoft 365-grupper (se
+[Microsoft365GroupSettings](#microsoft365groupsettings)):
+
+- `source = "group_roles"` med `roles` - roller på scoutkåren.
+- `source = "troop_roles"` med `troops` - roller på en eller flera avdelningar.
+  Varje avdelning anges med `name` och/eller `id` samt `roles`.
+- `roles = '*'` matchar alla som har någon roll.
+- `unit_members = $true` på en avdelning tar även med avdelningens medlemmar
+  (medlemmens `unit` i Scoutnet), t.ex. alla scouter plus ledarna. `roles` är
+  då valfritt. Medlemmar läggs till med `scouter_synk_option`, ledare med
+  `ledare_synk_option`. För Microsoft 365-grupper blir alla bara medlemmar.
+
+Rollbaserade regler använder [ledare_synk_option][ledare-option] för ledare och
+`scouter_synk_option` för avdelningens medlemmar (`unit_members`).
+`scoutnet_list_id` behövs inte.
+
+#### group_type (skapa distributionsgrupp eller säkerhetsgrupp)
+
+Utan `group_type` måste gruppen redan finnas i Exchange. Med
+`"group_type" = "distribution"` skapas en vanlig maillista
+(`New-DistributionGroup -Type Distribution`) och med `"group_type" = "security"`
+en e-postaktiverad säkerhetsgrupp (`-Type Security`) om den saknas. Det
+fungerar för både maillistor och rollbaserade regler. För att en grupp ska
+kunna skapas måste `display_name` (visningsnamn), `mail_nickname` (alias) och
+`primary_smtp_address` alla vara angivna. Saknas något av dem loggas en varning
+och gruppen hoppas över, medan övriga listor synkas som vanligt. Nyckeln för
+regeln är normalt gruppens e-postadress, därför behövs `display_name` för ett
+läsbart namn. Med
+`"allow_external_senders" = $true` kan även externa avsändare mejla gruppen
+(`RequireSenderAuthenticationEnabled = $false`). Det sätts bara när gruppen
+skapas, inte på befintliga grupper. En befintlig grupp av
+annan typ lämnas orörd och ett fel loggas.
+
+```powershell
+"sparar-ledare@example.org" = @{
+    "source" = "troop_roles";
+    "group_type" = "security";
+    "display_name" = "Säkerhet Spårarledare";
+    "mail_nickname" = "sakerhet-sparar-ledare";
+    "primary_smtp_address" = "sparar-ledare@example.org";
+    "troops" = @(@{ name = "Spårarna"; roles = "*" });
+    "ledare_synk_option" = "@";
+};
+```
+
+```powershell
+"Styrelsen" = @{
+    "source" = "group_roles";
+    "roles" = @("Ordförande", "Kassör");
+    "ledare_synk_option" = "@";
+};
+"Ledare Äventyrarna" = @{
+    "source" = "troop_roles";
+    "troops" = @(@{ name = "Äventyrarna"; id = "10"; roles = "*"; unit_members = $true });
+    "scouter_synk_option" = "p";
+    "ledare_synk_option" = "t";
+};
+```
+
+## Microsoft 365-grupper - synkronisering med Scoutnet
+
+Funktionen `Update-SNMicrosoft365Group` skapar och synkroniserar
+Microsoft 365-grupper (och valfritt Teams-team) utifrån regler i
+`$conf.Microsoft365GroupSettings` i [`MaillistSynk.ps1`][maillist-synk].
+Grupperna kan styras av Scoutnets maillistor eller av roller på avdelningar
+eller i scoutkåren.
+
+Generella regler:
+
+- Endast grupper som finns i konfigurationen hanteras. Övriga grupper, och
+  grupper som inte är Microsoft 365-grupper, rörs aldrig.
+- Saknas gruppen så skapas den automatiskt som en Microsoft 365-grupp.
+- Medlemskapet synkas vid varje körning. Ledare som inte längre matchar
+  reglerna, till exempel för att kontot stängts eller rollen upphört, tas bort
+  ur gruppen.
+- En medlem som matchar en regel men saknar Microsoft 365-konto, till exempel
+  en ledare som är för ung för ett eget konto, skrivs till loggen och hoppas
+  över. Kopplingen mellan Scoutnet och kontot görs via medlemsnumret som
+  användarsynkroniseringen sparar i `CustomAttribute1`.
+- Ägare av gruppen tas aldrig bort, och konton i `keep_members` får alltid vara
+  kvar.
+
+### Microsoft365GroupSettings
+
+Inställningen är en hashtable där nyckeln är gruppens visningsnamn (exakt, med
+skillnad på stora och små bokstäver) och värdet är en regel.
+
+```powershell
+$conf.Microsoft365GroupSettings = @{
+    'Gruppens visningsnamn' = @{
+        source = 'group_roles'
+        mail_nickname = 'gruppens-alias'
+    }
+}
+```
+
+Fält som gäller alla regler:
+
+| Fält | Krävs | Beskrivning |
+| --- | --- | --- |
+| `source` | Ja | `mail_list`, `troop_roles` eller `group_roles` |
+| `mail_nickname` | Ja | Gruppens alias. Måste vara unikt i Microsoft 365 |
+| `description` | Nej | Beskrivning som används när gruppen skapas |
+| `group_type` | Nej | `microsoft365` (standard) eller `security` för en säkerhetsgrupp |
+| `keep_members` | Nej | Lista med användarnamn (UPN) eller objekt-ID som aldrig tas bort |
+| `create_team` | Nej | `$true` för att även göra gruppen till ett Teams-team |
+| `team_owners` | Om `create_team` | Lista med användarnamn (UPN) eller objekt-ID som blir ägare |
+
+Alla regler kontrolleras innan något hämtas eller ändras, så en felaktig
+konfiguration ger ett fel utan att några grupper har påverkats.
+
+#### source = mail_list
+
+Medlemmar hämtas från en maillista i Scoutnet, på samma sätt som för
+[distributionsgrupperna](#maillistsettings).
+
+| Fält | Krävs | Beskrivning |
+| --- | --- | --- |
+| `scoutnet_list_id` | Ja | Listans ID i Scoutnet |
+| `member_type` | Nej | `ledare` (standard), `scouter` eller `both` |
+| `statisk_lista` | Nej | Sätts för statiska listor, se [statisk_lista][static-list-manual] |
+
+```powershell
+'Ledare i utmanarna' = @{
+    source = 'mail_list'
+    mail_nickname = 'ledare-utmanarna'
+    description = 'Ledare från Scoutnets maillista'
+    scoutnet_list_id = '0001'
+    member_type = 'ledare'
+}
+```
+
+#### source = group_roles
+
+Medlemmar är de som har någon av de angivna rollerna på scoutkåren.
+Rollnamnen anges exakt som de heter i Scoutnet, och det räcker med en träff.
+
+```powershell
+'Kårledning' = @{
+    source = 'group_roles'
+    mail_nickname = 'karledning'
+    description = 'Ledare med roller på scoutkåren'
+    roles = @('Kårledare')
+}
+```
+
+#### source = troop_roles
+
+Medlemmar är de som har någon av de angivna rollerna på en eller flera
+avdelningar. Fältet `troops` är en lista med avdelningsregler, och varje regel
+har `roles` samt `name` och/eller `id`. Avdelningens namn matchas först. Om
+namnet inte matchar, till exempel för att avdelningen bytt namn, används
+avdelningens ID som reserv. Ange därför gärna båda. Avdelningens ID och namn
+finns i Scoutnets medlemslista, och en grupp kan innehålla flera avdelningar.
+
+Med `roles = '*'` räcker det att medlemmen har någon roll alls på avdelningen,
+oavsett vad rollen heter. Det fungerar också för kårrollsregler
+(`group_roles`), där det betyder någon roll på scoutkåren. Medlemmar utan någon
+roll på avdelningen tas inte med.
+
+```powershell
+'Alla ledare Äventyrarna' = @{
+    source = 'troop_roles'
+    mail_nickname = 'alla-ledare-aventyrarna'
+    description = 'Alla med någon roll på Äventyrarna'
+    troops = @(
+        @{ name = 'Äventyrarna'; id = '2'; roles = '*' }
+    )
+}
+```
+
+```powershell
+'Avdelningsledare Äventyrarna' = @{
+    source = 'troop_roles'
+    mail_nickname = 'avdelningsledare-aventyrarna'
+    description = 'Ledare med avdelningsroller i Äventyrarna'
+    troops = @(
+        @{
+            name = 'Äventyrarna'
+            id = '2'
+            roles = @('Avdelningsledare', 'Ledare')
+        }
+    )
+}
+```
+
+### Exempel: grupp och team för styrelsen
+
+Styrelsen kan skapas utifrån roller på scoutkåren. Utmanarscoutrepresentant
+är också en styrelseroll och ska därför vara med.
+
+```powershell
+$conf.Microsoft365GroupSettings = @{
+    'Styrelsen' = @{
+        source = 'group_roles'
+        mail_nickname = 'styrelsen'
+        description = 'Medlemmar med styrelseroller i scoutkåren'
+        roles = @(
+            'Ordförande',
+            'Vice ordförande',
+            'Kassör',
+            'Sekreterare',
+            'Ledamot',
+            'Suppleant',
+            'Utmanarscoutrepresentant'
+        )
+        create_team = $true
+        team_owners = @('admin@example.org')
+    }
+}
+```
+
+Gruppen `Styrelsen` skapas första gången synken körs. Anropet görs i
+runbooken eller skriptet, och det går att prova med `-WhatIf` först:
+
+```powershell
+Update-SNMicrosoft365Group -Configuration $conf -WhatIf
+```
+
+### Säkerhetsgrupper
+
+Med `group_type = 'security'` skapas en säkerhetsgrupp i stället för en
+Microsoft 365-grupp. Den är inte e-postaktiverad och kan t.ex. användas för att
+ge bara ledarna på en avdelning åtkomst till en del av en SharePoint-webbplats.
+Alla källor (`mail_list`, `group_roles`, `troop_roles`, `unit_members`) fungerar
+som för vanliga grupper. Gruppen skapas om den saknas, nya medlemmar läggs till
+och de som inte längre matchar i Scoutnet tas bort vid nästa synkning. Bara
+personer med Office 365-konto kan vara med. Säkerhetsgrupper kan inte bli
+Teams-team, och en befintlig grupp med samma namn som inte är en vanlig
+säkerhetsgrupp lämnas orörd med ett felmeddelande.
+
+```powershell
+'Säkerhet Spårarledare' = @{
+    source = 'troop_roles'
+    group_type = 'security'
+    mail_nickname = 'sakerhet-sparar-ledare'
+    troops = @(@{ name = 'Spårarna'; roles = '*' })
+}
+```
+
+### Teams
+
+Med `create_team = $true` görs gruppen även till ett Microsoft Teams-team efter
+att medlemmarna synkats. Ett team måste ha en ägare, så `team_owners` krävs.
+Ägarna läggs till i gruppen innan teamet skapas. Ett nyskapat team kan ta en
+stund att bli tillgängligt, så skapandet görs om några gånger vid behov.
+
+- Pekar regeln ut en grupp som redan är ett team lämnas teamet som det är, och
+  medlemmarna synkas som för andra grupper.
+- Ägare av gruppen tas aldrig bort, vilket skyddar teamets administratörer.
+  Övriga medlemmar som inte matchar regeln, till exempel manuellt tillagda
+  gäster, tas bort. Lägg dem i `keep_members` om de ska vara kvar.
+- Teams kräver modulen `Microsoft.Graph.Teams` och behörigheten `Team.Create`.
+  Behörigheten måste godkännas av en administratör. `setupAzure.ps1` och
+  [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script] lägger till
+  den åt den hanterade identiteten i Azure, se [Ny version][new-version-manual].
+
 ## Rapport över obligatoriska moment
 
 Modulen stödjer att skicka en HTML-rapport till de adresser som anges i
@@ -239,5 +500,7 @@ exempel på hur den informationen kan sparas.
 [ledare-option-manual]: Manual#ledare_synk_option
 [scouter-option-manual]: Manual#scouter_synk_option
 [static-list-manual]: Manual#statisk_lista
+[updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1
+[new-version-manual]: Ny-version
 [ledare-option]: #ledare_synk_option
 [maillist-synk]: ../blob/master/MaillistSynk.ps1
