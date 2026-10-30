@@ -251,6 +251,56 @@ annan typ lämnas orörd och ett fel loggas.
 };
 ```
 
+#### add_prefix (ämnesprefix för mejl till listan)
+
+Med `"add_prefix" = $true` skapas en transportregel i Exchange (mail flow rule)
+som sätter ett prefix först i ämnet på mejl som skickas till listan, till
+exempel `[Krypen] Ämne`. Det fungerar för både maillistor och rollbaserade
+regler, och för både nya och befintliga grupper. Utan `add_prefix = $true`
+(eller med `$false`) skapas ingen regel.
+
+- `prefix_text` anger prefixet exakt som det ska stå, t.ex. `"[Krypen]"`.
+- Utan `prefix_text` används `display_name` inom hakparenteser, t.ex.
+  `[Krypen]`. Saknas båda loggas en varning och ingen regel skapas.
+
+Regeln heter `Subject prefix for <e-postadress>`. Adressen hämtas från
+`primary_smtp_address`, annars från regelns nyckel om den är en e-postadress,
+annars från gruppen i Exchange. Finns regeln redan uppdateras den om prefixet
+har ändrats. Regeln tas inte bort om `add_prefix` tas bort eller om gruppen
+tas bort.
+
+Regeln matchar listans adress i rubrikerna Till eller Kopia
+(`-AnyOfToCCHeader`), som utvärderas innan Exchange delar upp mejlet till
+medlemmarna. Mejl där listan bara står i hemlig kopia (Bcc) får därför inget
+prefix. Ett ämne som redan innehåller prefixet, till exempel i ett svar, får
+inte ett nytt. Har ni redan skapat en egen regel för listan manuellt bör den
+tas bort, annars finns två regler för samma lista.
+
+För att kunna skapa regler måste kontot ha behörighet att hantera
+transportregler. Rollen Exchange Administrator, som `setupAzure.ps1` ger
+Automation-kontot, räcker. Kommandona `Get-TransportRule`, `New-TransportRule`
+och `Set-TransportRule` ingår i `$conf.commandNames`.
+
+```powershell
+"krypen@example.org" = @{
+    "source" = "troop_roles";
+    "group_type" = "distribution";
+    "display_name" = "Krypen";
+    "mail_nickname" = "krypen";
+    "primary_smtp_address" = "krypen@example.org";
+    "add_prefix" = $true;
+    "troops" = @(@{ name = "Krypen"; roles = "*" });
+    "ledare_synk_option" = "@";
+};
+"utmanarledare@example.org" = @{
+    "source" = "group_roles";
+    "add_prefix" = $true;
+    "prefix_text" = "[UL]";
+    "roles" = @("Utmanarledare");
+    "ledare_synk_option" = "@";
+};
+```
+
 ```powershell
 "Styrelsen" = @{
     "source" = "group_roles";
