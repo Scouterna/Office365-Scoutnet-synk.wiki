@@ -1,0 +1,26 @@
+[Office365-Scoutnet-synk](Home)
+
+**Sätta upp och köra synkning**
+
+- [Använda Microsoft Azure](Microsoft-Azure-Runbook)
+- [Använda lokal dator](Körning-på-dator)
+
+**Manual**
+
+- [Manual](Manual)
+  - [Användarkonton](Manual-Användarkonton)
+  - [Distributionsgrupper](Manual-Distributionsgrupper)
+  - [Microsoft 365-grupper](Manual-Microsoft-365-grupper)
+  - [Obligatoriska moment](Manual-Obligatoriska-moment)
+
+**Hjälp**
+
+- [Hjälp](Support)
+- [Ny version](Ny-version)
+- [Testkörning](Test)
+
+**Utveckling och teknik**
+
+- [Automatiserade tester](Automatiserade-tester)
+- [Anonymisera nedladdade JSON-filer](Anonymisera-nedladdade-JSON-filer)
+- [Tekniska förtydliganden](Teknik)

@@ -87,6 +87,6 @@ för att logga in.
 Se slutet på exemplet för hur `Send-MgUserMail` används.
 
 [powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
-[manual-groups]: Manual#microsoft-365-grupper---synkronisering-med-scoutnet
+[manual-groups]: Manual-Microsoft-365-grupper
 [latest-release]: https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest
 [updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1

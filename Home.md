@@ -36,6 +36,10 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
 ## Manual
 
 - [Manual][manual]
+  - [Användarkonton][manual-users]
+  - [Distributionsgrupper][manual-distribution]
+  - [Microsoft 365-grupper][manual-m365]
+  - [Obligatoriska moment][manual-moments]
 
 ## Hjälp
 
@@ -54,6 +58,10 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
 [latest-release]: ../releases/latest
 [powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
 [manual]: Manual
+[manual-users]: Manual-Användarkonton
+[manual-distribution]: Manual-Distributionsgrupper
+[manual-m365]: Manual-Microsoft-365-grupper
+[manual-moments]: Manual-Obligatoriska-moment
 [support]: Support
 [new-version]: Ny-version
 [test]: Test
