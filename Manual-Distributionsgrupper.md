@@ -3,12 +3,16 @@
 Synkronisering av Office 365 distributionsgrupper med e-postlistor i Scoutnet.
 Där en distributionsgrupp är kopplad till en e-postlista i Scoutnet.
 
-1. Logga in på office 365 adminkonsollen och skapa de distributions
-    listor du vill använda.
-    1. Typen ska vara `Distribution list` för att synkroniseringen ska fungera.
-        :warning: **Office365 grupper stöds ej**.
-    1. Namnet kan vara beskrivande, men skriv ett alias som är kort och bara har
-        **ASCII**  tecken i sig.
+1. Skapa de distributionsgrupper du vill använda. Det kan göras på två sätt:
+    - Låt synkroniseringen skapa dem med
+      [group_type][group-type-manual]. Då skapas gruppen om den saknas.
+    - Skapa dem själv i office 365 adminkonsollen. Typen ska då vara
+      `Distribution list` (eller en e-postaktiverad säkerhetsgrupp).
+      Namnet kan vara beskrivande, men skriv ett alias som är kort och bara har
+      **ASCII**  tecken i sig.
+
+    Vill du ha en Microsoft 365-grupp (eller Teams) i stället, se
+    [Microsoft 365-grupper][m365-settings].
 
 1. I Scoutnet skapa `Fördefinierade listor` för distributions listorna.
     T.ex. en lista för Spårare som är avsedd för att skicka brev till
@@ -270,5 +274,6 @@ och `Set-TransportRule` ingår i `$conf.commandNames`.
 [ledare-option-manual]: #ledare_synk_option
 [scouter-option-manual]: #scouter_synk_option
 [static-list-manual]: #statisk_lista
+[group-type-manual]: #group_type-skapa-distributionsgrupp-eller-säkerhetsgrupp
 [ledare-option]: #ledare_synk_option
 [m365-settings]: Manual-Microsoft-365-grupper#microsoft365groupsettings
