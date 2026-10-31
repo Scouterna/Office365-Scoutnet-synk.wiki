@@ -28,6 +28,8 @@ där senaste versionen alltid är publicerad.
 
 Wikin innehåller instruktioner för installation, konfiguration och användning.
 
+> **Obs:** Dokumentationen i wikin gäller för release 3.1 och nyare.
+
 ## Sätta upp och köra synkning
 
 - [Använda Microsoft Azure][azure-runbook]

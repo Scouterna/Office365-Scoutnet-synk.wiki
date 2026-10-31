@@ -271,6 +271,27 @@ och `Set-TransportRule` ingår i `$conf.commandNames`.
 };
 ```
 
+### Tidsmätning
+
+Med `$conf.EnableTimingLog = $true` (eller `-EnableTimingLog $true` i
+`Set-SNSConfiguration`) loggas hur lång tid synkroniseringen av
+distributionsgrupper tar. Som standard är tidsmätningen avstängd.
+
+Loggen innehåller rader som börjar med `Timing:`:
+
+- Tid för varje fas: hämta Scoutnet-listor, hämta distributionsgrupper och
+  medlemmar, hämta postlådor, hämta och indexera mottagare, bygga och synka
+  adresser samt ta bort oanvända kontakter, och totaltiden.
+- Tid per distributionsgrupp.
+- Per grupp: antal träffar i mottagarindex och cache, antal uppslag som gick
+  direkt mot Exchange, samt antal och tid för `Get-Contact`, `New-MailContact`,
+  `Set-Contact` och `Set-MailContact`.
+
+Alla mottagare i Exchange hämtas en gång i början av synkroniseringen med
+`Get-EXORecipient`, och adresser slås sedan upp i ett index i minnet. Kontakter
+som skapas under körningen läggs till i indexet direkt, så att senare listor
+återanvänder dem.
+
 [ledare-option-manual]: #ledare_synk_option
 [scouter-option-manual]: #scouter_synk_option
 [static-list-manual]: #statisk_lista
