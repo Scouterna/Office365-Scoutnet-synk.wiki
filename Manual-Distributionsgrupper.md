@@ -292,6 +292,13 @@ Alla mottagare i Exchange hämtas en gång i början av synkroniseringen med
 som skapas under körningen läggs till i indexet direkt, så att senare listor
 återanvänder dem.
 
+En distributionsgrupp uppdateras bara om medlemmarna ska ändras. Är de
+nuvarande medlemmarna identiska med de önskade adresserna hoppas
+`Update-DistributionGroupMember` över och loggen visar
+`Members of distribution group <namn> are unchanged. Update skipped.`
+Nya grupper och grupper där adresserna inte går att jämföra uppdateras som
+vanligt.
+
 [ledare-option-manual]: #ledare_synk_option
 [scouter-option-manual]: #scouter_synk_option
 [static-list-manual]: #statisk_lista
