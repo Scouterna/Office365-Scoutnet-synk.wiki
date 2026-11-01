@@ -10,8 +10,11 @@ Manualen är uppdelad i följande kapitel:
   Microsoft 365-grupper, säkerhetsgrupper och Teams-team.
 - [Rapport över obligatoriska moment][moment] - rapport över Trygga möten och
   registerutdrag.
+- [Sammanfattning av körningen][sammanfattning] - kort sammanfattning att
+  lägga först i mailet med loggen.
 
 [anvandarkonton]: Manual-Användarkonton
 [distributionsgrupper]: Manual-Distributionsgrupper
 [m365-grupper]: Manual-Microsoft-365-grupper
 [moment]: Manual-Obligatoriska-moment
+[sammanfattning]: Manual-Körningssammanfattning

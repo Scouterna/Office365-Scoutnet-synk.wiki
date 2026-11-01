@@ -12,6 +12,7 @@
   - [Distributionsgrupper](Manual-Distributionsgrupper)
   - [Microsoft 365-grupper](Manual-Microsoft-365-grupper)
   - [Obligatoriska moment](Manual-Obligatoriska-moment)
+  - [Sammanfattning av körningen](Manual-Körningssammanfattning)
 
 **Hjälp**
 
