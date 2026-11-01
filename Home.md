@@ -54,7 +54,9 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
 - [Automatiserade tester][automated-tests]
 - [Anonymisera nedladdade JSON-filer][anonymize-json]
 - [Tekniska förtydliganden][technical-details]
+- [Funktionsreferens][function-reference]
 
+[function-reference]: https://scouterna.github.io/Office365-Scoutnet-synk/
 [azure-runbook]: Microsoft-Azure-Runbook
 [issues]: ../issues
 [latest-release]: ../releases/latest

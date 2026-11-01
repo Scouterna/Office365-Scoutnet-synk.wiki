@@ -24,3 +24,4 @@
 - [Automatiserade tester](Automatiserade-tester)
 - [Anonymisera nedladdade JSON-filer](Anonymisera-nedladdade-JSON-filer)
 - [Tekniska förtydliganden](Teknik)
+- [Funktionsreferens](https://scouterna.github.io/Office365-Scoutnet-synk/)

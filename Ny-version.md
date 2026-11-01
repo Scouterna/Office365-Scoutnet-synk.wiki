@@ -22,13 +22,27 @@ Update-Module -Name Office365-Scoutnet-synk -Scope CurrentUser
 ## Uppdatera på Azure
 
 Enklast är att använda [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script]
-som uppdatera alla moduler som behövs.
+som uppdatera alla moduler som behövs. Skriptet har hjälp (`-h`, `--help`
+eller `Get-Help`). Några parametrar:
+
+- `-ModuleVersion`: version av modulen som installeras (standard `3.1.0`).
+  Beroenden läses ur modulens manifest på PowerShell Gallery.
+- `-RuntimeEnvironmentName` (alias `-Runtime`, `-Env`): namn på den
+  `RuntimeEnvironment` som skapas eller uppdateras.
+- `-ModulePackagePath`: lokal zip med modulen, för en version som inte är
+  publicerad. Beroenden installeras, men modulen laddas upp manuellt i portalen
+  om inte `-ModulePackageUri` också anges.
+- `-SkipPermissionUpdate`: ändrar inte behörigheterna.
 
 ## Uppgradering till version 3.1 (Microsoft 365-grupper och Teams)
 
 Version 3.1.0 innehåller funktionen `Update-SNMicrosoft365Group`, se
 [Manual][manual-groups]. Modulen kräver nu även `Microsoft.Graph.Teams`, och
 Teams-team kräver Graph-behörigheten `Team.Create`.
+
+Bara funktionerna som används i exemplen är publika. Övriga funktioner och
+variabeln `$SNSConf` är interna och kan inte anropas utifrån. Se
+[funktionsreferensen][function-reference].
 
 - På Azure: kör [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script].
   Skriptet importerar de nya modulerna och lägger till de behörigheter som
@@ -88,5 +102,6 @@ Se slutet på exemplet för hur `Send-MgUserMail` används.
 
 [powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
 [manual-groups]: Manual-Microsoft-365-grupper
+[function-reference]: https://scouterna.github.io/Office365-Scoutnet-synk/
 [latest-release]: https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest
 [updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1

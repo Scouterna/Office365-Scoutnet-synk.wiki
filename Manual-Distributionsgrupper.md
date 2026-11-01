@@ -299,6 +299,12 @@ nuvarande medlemmarna identiska med de önskade adresserna hoppas
 Nya grupper och grupper där adresserna inte går att jämföra uppdateras som
 vanligt.
 
+Använd gruppens fullständiga e-postadress, till exempel
+`ravarna@example.se`, som nyckel i `MailListSettings`. Nyckeln matchas
+mot gruppens primära e-postadress, alias, namn eller identitet. En lista som
+inte hittas i Exchange loggas som varning. Hittas den inte jämförs inte
+medlemmarna och gruppen uppdateras vid varje körning.
+
 [ledare-option-manual]: #ledare_synk_option
 [scouter-option-manual]: #scouter_synk_option
 [static-list-manual]: #statisk_lista
