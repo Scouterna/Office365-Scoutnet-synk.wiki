@@ -39,12 +39,18 @@ på din dator. Skriptet skapar resurserna som behövs men inte själva runbooken
    api/group/memberlist som på sidan Webbkoppling.
    Skriptet kommer fråga efter de när det körs.
 1. Installera [PowerShell 7.6][powershell-install]
-1. Installera modulerna Az.Accounts, Az.Resources, Az.Automation och Microsoft.Graph.
+1. Installera modulerna `Az.Accounts`, `Az.Resources`, `Az.Automation`,
+   `Microsoft.Graph.Authentication`, `Microsoft.Graph.Applications` och
+   `Microsoft.Graph.Identity.DirectoryManagement`. Skriptet avbryter om någon
+   saknas.
 
     ```powershell
     Install-Module -Name Az.Accounts, Az.Resources, Az.Automation `
         -Repository PSGallery -Scope CurrentUser
-    Install-Module -Name Microsoft.Graph -Repository PSGallery -Scope CurrentUser
+    Install-Module -Name Microsoft.Graph.Authentication, `
+        Microsoft.Graph.Applications, `
+        Microsoft.Graph.Identity.DirectoryManagement `
+        -Repository PSGallery -Scope CurrentUser
     ```
 
 När det här är klart kan skriptet köras.
@@ -73,8 +79,9 @@ och resursgrupp samt `swedencentral` som placering.
 #### Tekniska förtydliganden
 
 Skriptet använder Azure Automation REST API via `Invoke-AzRestMethod` för att
-skapa Runtime Environment och installera dess paket. Graph-modulerna,
-`ExchangeOnlineManagement` och `Office365-Scoutnet-synk` läggs i miljön.
+skapa Runtime Environment och installera dess paket. Graph-modulerna (`2.41.2`),
+`ExchangeOnlineManagement` (`3.10.1`) och `Office365-Scoutnet-synk` (`3.1.0`)
+läggs i miljön.
 Standardpaketen anges uttryckligen till Az `15.1.0` och Azure CLI `2.77.0`.
 
 ## Skapa och köra en runbook i [Microsoft Azure][azure-portal]

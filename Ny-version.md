@@ -62,20 +62,26 @@ Version 3.1.0 innehåller funktionen `Update-SNMicrosoft365Group`, se
 [Manual][manual-groups]. Modulen kräver nu även `Microsoft.Graph.Teams`, och
 Teams-team kräver Graph-behörigheten `Team.Create`.
 
-Bara funktionerna som används i exemplen är publika. Övriga funktioner och
-variabeln `$SNSConf` är interna och kan inte anropas utifrån. Se
+Modulen exporterar bara funktionerna `Write-SNSLog`, `Get-SNSRunSummary`,
+`SNSUpdateExchangeDistributionGroups`, `Send-SNSMandatoryMomentReport`,
+`Update-SNMicrosoft365Group`, `Invoke-SNSUppdateOffice365User`,
+`New-SNSConfiguration`, `Set-SNSConfiguration`, `Connect-SnSOffice365` och
+`Disconnect-SnSOffice365`. Övriga funktioner och variabeln `$SNSConf` är
+interna och kan inte anropas utifrån. Se
 [funktionsreferensen][function-reference].
 
 - På Azure: kör [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script].
-  Skriptet importerar de nya modulerna och lägger till de behörigheter som
-  saknas för den hanterade identiteten. Befintliga behörigheter rörs inte.
+  Skriptet installerar de nya modulerna i Runtime Environment och lägger till
+  de Graph-behörigheter som saknas för den hanterade identiteten. Befintliga
+  behörigheter rörs inte.
   Det kräver att du kör det lokalt med modulerna `Microsoft.Graph.Authentication`
   och `Microsoft.Graph.Applications` (skriptet kräver dem alltid, även med
   `-SkipPermissionUpdate`) samt ett konto som får tilldela
   appbehörigheter. Använd parametern `-SkipPermissionUpdate` om du inte vill att
   behörigheterna ska ändras.
 - På dator: uppdatera modulen. Vid inloggning med `Connect-SnSOffice365`
-  behöver `Team.Create` godkännas om du använder Teams-team. Kontot behöver
+  behöver Graph-behörigheten `Team.Create` godkännas om du använder
+  Teams-team. Kontot behöver
   fortfarande ha rollen Exchange Administrator för maillistorna.
 - Exchange: `ExchangeOnlineManagement` är fortfarande version `3.10.1`, så
   Exchange-beroendet ändras inte i 3.1. Version 3.10.0 och senare kräver
@@ -179,6 +185,6 @@ bara köra `Update-Module`. Gör så här:
 [powershell-gallery]: https://www.powershellgallery.com/packages/Office365-Scoutnet-synk
 [manual-groups]: Manual-Microsoft-365-grupper
 [function-reference]: https://scouterna.github.io/Office365-Scoutnet-synk/
-[latest-release]: https://github.com/scouternasetjanster/Office365-Scoutnet-synk/releases/latest
+[latest-release]: https://github.com/Scouterna/Office365-Scoutnet-synk/releases/latest
 [updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1
 [setup-azure-script]: ../blob/master/setupAzure.ps1

@@ -8,6 +8,7 @@
 **Manual**
 
 - [Manual](Manual)
+  - [Konfiguration och inloggning](Manual-Konfiguration)
   - [Användarkonton](Manual-Användarkonton)
   - [Distributionsgrupper](Manual-Distributionsgrupper)
   - [Microsoft 365-grupper](Manual-Microsoft-365-grupper)

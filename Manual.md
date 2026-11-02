@@ -2,6 +2,9 @@
 
 Manualen är uppdelad i följande kapitel:
 
+- [Konfiguration och inloggning][konfiguration] - alla inställningar samt
+  funktionerna för att skapa konfigurationen och logga in och ut.
+
 - [Office 365 användarkonton][anvandarkonton] - synkronisering av
   användarkonton med personer i Scoutnet.
 - [Office 365 distributionsgrupper][distributionsgrupper] - synkronisering av
@@ -13,6 +16,7 @@ Manualen är uppdelad i följande kapitel:
 - [Sammanfattning av körningen][sammanfattning] - kort sammanfattning att
   lägga först i mailet med loggen.
 
+[konfiguration]: Manual-Konfiguration
 [anvandarkonton]: Manual-Användarkonton
 [distributionsgrupper]: Manual-Distributionsgrupper
 [m365-grupper]: Manual-Microsoft-365-grupper

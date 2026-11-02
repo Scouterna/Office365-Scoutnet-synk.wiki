@@ -18,8 +18,8 @@ Generella regler:
   en ledare som är för ung för ett eget konto, skrivs till loggen och hoppas
   över. Kopplingen mellan Scoutnet och kontot görs via medlemsnumret som
   användarsynkroniseringen sparar i `CustomAttribute1`.
-- Ägare av gruppen tas aldrig bort, och konton i `keep_members` får alltid vara
-  kvar.
+- Ägare av gruppen tas aldrig bort, och befintliga medlemmar som finns i
+  `keep_members` får vara kvar även om de inte matchar reglerna.
 
 ### Microsoft365GroupSettings
 
@@ -163,8 +163,9 @@ Update-SNMicrosoft365Group -Configuration $conf -WhatIf
 Med `group_type = 'security'` skapas en säkerhetsgrupp i stället för en
 Microsoft 365-grupp. Den är inte e-postaktiverad och kan t.ex. användas för att
 ge bara ledarna på en avdelning åtkomst till en del av en SharePoint-webbplats.
-Alla källor (`mail_list`, `group_roles`, `troop_roles`, `unit_members`) fungerar
-som för vanliga grupper. Gruppen skapas om den saknas, nya medlemmar läggs till
+Alla källor (`mail_list`, `group_roles` och `troop_roles`) fungerar som för
+vanliga grupper, och i en avdelningsregel kan `unit_members = $true` anges.
+Gruppen skapas om den saknas, nya medlemmar läggs till
 och de som inte längre matchar i Scoutnet tas bort vid nästa synkning. Bara
 personer med Office 365-konto kan vara med. Säkerhetsgrupper kan inte bli
 Teams-team, och en befintlig grupp med samma namn som inte är en vanlig
@@ -182,7 +183,7 @@ säkerhetsgrupp lämnas orörd med ett felmeddelande.
 ### Teams
 
 Med `create_team = $true` görs gruppen även till ett Microsoft Teams-team efter
-att medlemmarna synkats. Ett team måste ha en ägare, så `team_owners` krävs.
+att medlemmarna synkats. Ett team måste ha en ägare, så `team_owners` krävs när `create_team` används.
 Ägarna läggs till i gruppen innan teamet skapas. Ett nyskapat team kan ta en
 stund att bli tillgängligt, så skapandet görs om några gånger vid behov.
 

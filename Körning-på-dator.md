@@ -20,7 +20,7 @@ Alla kommandon körs i powershell
 1. Kör
 
    ```powershell
-   Install-Module -Name ExchangeOnlineManagement -Repository PSGallery -RequiredVersion 3.10.1 -Force`
+   Install-Module -Name ExchangeOnlineManagement -Repository PSGallery -RequiredVersion 3.10.1 -Force
    ```
 
 1. Kör
