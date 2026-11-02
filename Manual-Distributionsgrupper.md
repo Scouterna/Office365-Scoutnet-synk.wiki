@@ -44,13 +44,14 @@ Där en distributionsgrupp är kopplad till en e-postlista i Scoutnet.
 
 I variabel `$conf.MailListSettings` ställ in de Office 365 distributionsgrupper
 som ska synkroniseras med Scoutnet.
-Namnet måste gå att matcha mot en distributionsgrupp i Office365.
+Nyckeln ska vara distributionsgruppens e-postadress i Office 365.
+Adressen måste gå att matcha mot en distributionsgrupp.
 
 Exempel:
 
 ```powershell
 $conf.MailListSettings = @{
-    "utmanare" = @{ # Namnet på distributions gruppen i office 365.
+    "utmanare@example.se" = @{ # E-postadressen till distributionsgruppen.
         "scoutnet_list_id"= "0001"; # Listans Id i Scoutnet.
         "scouter_synk_option" = ""; # Alla adresser i scoutnet.
         "ledare_synk_option" = "@"; # Bara office 365 adresser
@@ -58,13 +59,13 @@ $conf.MailListSettings = @{
         # Lista med e-postadresser.
         "ignore_user" = "12345", "54321"; # Lista med ScoutnetId som ignoreras.
     };
-    "aventyrare" = @{ Namnet på distributions gruppen i office 365.
+    "aventyrare@example.se" = @{ # E-postadressen till distributionsgruppen.
         "scoutnet_list_id"= "0002";
         "scouter_synk_option" = ""; # Alla adresser i scoutnet.
         "ledare_synk_option" = "@"; # Bara office 365 adresser
         "email_addresses" = "";
     };
-    "lager" = @{ Namnet på distributions gruppen i office 365.
+    "lager@example.se" = @{ # E-postadressen till distributionsgruppen.
         "statisk_lista" = "Ja"; # Listat är en statisk Scoutnetlista.
         "scoutnet_list_id"= "0003";
         "ledare_synk_option" = "t"; # Office 365 adresser eller scoutnet adress.
