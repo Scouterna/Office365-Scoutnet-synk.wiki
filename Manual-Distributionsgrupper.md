@@ -186,8 +186,10 @@ Utan `group_type` måste gruppen redan finnas i Exchange. Med
 (`New-DistributionGroup -Type Distribution`) och med `"group_type" = "security"`
 en e-postaktiverad säkerhetsgrupp (`-Type Security`) om den saknas. Det
 fungerar för både maillistor och rollbaserade regler. För att en grupp ska
-kunna skapas måste `display_name` (visningsnamn), `mail_nickname` (alias) och
-`primary_smtp_address` alla vara angivna. Saknas något av dem loggas en varning
+kunna skapas måste `display_name` (visningsnamn) och `mail_nickname` (alias)
+vara angivna. Är regelns nyckel en e-postadress används den som gruppens
+adress. Annars måste även `primary_smtp_address` anges, och det kan också
+användas för att avvika från nyckeln. Saknas något av dem loggas en varning
 och gruppen hoppas över, medan övriga listor synkas som vanligt. Nyckeln för
 regeln är normalt gruppens e-postadress, därför behövs `display_name` för ett
 läsbart namn. Med
@@ -202,7 +204,6 @@ annan typ lämnas orörd och ett fel loggas.
     "group_type" = "security";
     "display_name" = "Säkerhet Spårarledare";
     "mail_nickname" = "sakerhet-sparar-ledare";
-    "primary_smtp_address" = "sparar-ledare@example.org";
     "troops" = @(@{ name = "Spårarna"; roles = "*" });
     "ledare_synk_option" = "@";
 };
@@ -244,7 +245,6 @@ och `Set-TransportRule` ingår i `$conf.commandNames`.
     "group_type" = "distribution";
     "display_name" = "Krypen";
     "mail_nickname" = "krypen";
-    "primary_smtp_address" = "krypen@example.org";
     "add_prefix" = $true;
     "troops" = @(@{ name = "Krypen"; roles = "*" });
     "ledare_synk_option" = "@";
