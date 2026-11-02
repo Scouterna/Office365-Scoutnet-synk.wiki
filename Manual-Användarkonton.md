@@ -36,6 +36,13 @@ I exempelfilen så är det några inställningar att ändra:
 - Ändra eller ta bort grupp för alla ledare i variabeln
   `$conf.AllUsersGroupName`.
 - Ändra standardsignatur i `$conf.SignatureText` och `$conf.SignatureHtml`.
+    - **OBS:** Microsoft har ändrat hanteringen av signaturer i Outlook på webben
+      (OWA). Om Outlook roaming signatures är aktiverat i organisationen
+      fungerar inte `AutoAddSignature` i
+      [`Set-MailboxMessageConfiguration`][mailboxmessageconfiguration], och nya
+      konton får då ingen automatisk signatur i OWA.
+    - Kontrollera med `Get-OrganizationConfig | Format-List PostponeRoamingSignaturesUntilLater`.
+      Värdet `False` betyder att roaming-signaturerna inte är uppskjutna.
 - Ändra rubrik och text på välkomstbrev i `$conf.NewUserEmailSubject` och
   `$conf.NewUserEmailText`.
     Välkomstbrevet skickas till medlemmens primära e-postadress i scouten.
@@ -43,3 +50,5 @@ I exempelfilen så är det några inställningar att ändra:
 och `$conf.NewUserInfoEmailText`.
     - Informationsbrevet skickas till användarens nya e-postadress.
     Kan t.ex innehålla information om var du kan hitta sharepointsiten.
+
+[mailboxmessageconfiguration]: https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps

@@ -53,7 +53,7 @@ Följande inställningar kan även anges som parametrar till
 | `WaitMailboxCreationMaxTime` | `1200` | Högsta tid i sekunder att vänta på att en ny brevlåda skapas. |
 | `WaitMailboxCreationPollTime` | `30` | Sekunder mellan kontrollerna av den nya brevlådan. |
 | `EmailFromAddress` | | Avsändaradress för alla mejl. Kontot som loggar in måste få skicka som adressen. |
-| `SignatureText`, `SignatureHtml` | | Standardsignatur för nya användare. |
+| `SignatureText`, `SignatureHtml` | | Standardsignatur för nya användare. Fungerar inte automatiskt i OWA om Outlook roaming signatures är aktiverat i organisationen, se [Microsofts dokumentation][mailboxmessageconfiguration]. |
 | `NewUserEmailSubject`, `NewUserEmailText`, `NewUserEmailContentType` | `Text` | Välkomstbrev till medlemmens primära e-postadress. Innehållstyp är `Text` eller `Html`. |
 | `NewUserInfoEmailSubject`, `NewUserInfoEmailText`, `NewUserInfoEmailContentType` | `Text` | Informationsbrev till användarens nya adress. |
 | `DisabledAccountsAutoReplyText` | | Autosvar för avaktiverade konton. Html stöds. |
@@ -122,3 +122,4 @@ Disconnect-SnSOffice365
 [m365-grupper]: Manual-Microsoft-365-grupper
 [moment]: Manual-Obligatoriska-moment
 [anonymisera]: Anonymisera-nedladdade-JSON-filer
+[mailboxmessageconfiguration]: https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps
