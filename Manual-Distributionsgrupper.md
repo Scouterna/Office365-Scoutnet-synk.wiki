@@ -272,21 +272,7 @@ och `Set-TransportRule` ingår i `$conf.commandNames`.
 };
 ```
 
-### Tidsmätning
-
-Med `$conf.EnableTimingLog = $true` (eller `-EnableTimingLog $true` i
-`Set-SNSConfiguration`) loggas hur lång tid synkroniseringen av
-distributionsgrupper tar. Som standard är tidsmätningen avstängd.
-
-Loggen innehåller rader som börjar med `Timing:`:
-
-- Tid för varje fas: hämta Scoutnet-listor, hämta distributionsgrupper och
-  medlemmar, hämta postlådor, hämta och indexera mottagare, bygga och synka
-  adresser samt ta bort oanvända kontakter, och totaltiden.
-- Tid per distributionsgrupp.
-- Per grupp: antal träffar i mottagarindex och cache, antal uppslag som gick
-  direkt mot Exchange, samt antal och tid för `Get-Contact`, `New-MailContact`,
-  `Set-Contact` och `Set-MailContact`.
+### Hur grupperna uppdateras
 
 Alla mottagare i Exchange hämtas en gång i början av synkroniseringen med
 `Get-EXORecipient`, och adresser slås sedan upp i ett index i minnet. Kontakter
@@ -305,6 +291,22 @@ Använd gruppens fullständiga e-postadress, till exempel
 mot gruppens primära e-postadress, alias, namn eller identitet. En lista som
 inte hittas i Exchange loggas som varning. Hittas den inte jämförs inte
 medlemmarna och gruppen uppdateras vid varje körning.
+
+### Tidsmätning
+
+Med `$conf.EnableTimingLog = $true` (eller `-EnableTimingLog $true` i
+`Set-SNSConfiguration`) loggas hur lång tid synkroniseringen av
+distributionsgrupper tar. Som standard är tidsmätningen avstängd.
+
+Loggen innehåller rader som börjar med `Timing:`:
+
+- Tid för varje fas: hämta Scoutnet-listor, hämta distributionsgrupper och
+  medlemmar, hämta postlådor, hämta och indexera mottagare, bygga och synka
+  adresser samt ta bort oanvända kontakter, och totaltiden.
+- Tid per distributionsgrupp.
+- Per grupp: antal träffar i mottagarindex och cache, antal uppslag som gick
+  direkt mot Exchange, samt antal och tid för `Get-Contact`, `New-MailContact`,
+  `Set-Contact` och `Set-MailContact`.
 
 [ledare-option-manual]: #ledare_synk_option
 [scouter-option-manual]: #scouter_synk_option
