@@ -12,7 +12,12 @@ Om ett användarkonto vid nästkommande synkronisering ej matchar någon person
 som synkroniseras så inaktiveras konto.
 Om personen senare matchas aktiveras kontot igen. Det är bara konton som finns
 i säkerhetsgruppen `Scoutnet` i Office 365 som berörs vid en synkronisering.
-Användarkonton skapas på formen fornamn.efternamn@domännamn.se
+Användarkonton skapas på formen fornamn.efternamn@domännamn.se. Visningsnamnet
+är som standard förnamn efternamn. Om
+`$conf.IncludeNicknameInDisplayName` sätts till `$true` visas i stället
+förnamn (smeknamn) efternamn när medlemmen har ett smeknamn i Scoutnet.
+Inställningen gäller både nya och befintliga konton och beskrivs närmare i
+[konfigurationsmanualen][konfiguration].
 
 Om det finns personer som har samma namn (för- och efternamn) angivet i Scoutnet
 kommer de som skapas som nr2 osv skapas på formen
@@ -52,3 +57,4 @@ och `$conf.NewUserInfoEmailText`.
     Kan t.ex innehålla information om var du kan hitta sharepointsiten.
 
 [mailboxmessageconfiguration]: https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps
+[konfiguration]: Manual-Konfiguration

@@ -16,16 +16,19 @@ $conf = New-SNSConfiguration -LicenseAssignment $LicenseAssignment `
     -UserSyncMailListId '1234'
 $conf.DomainName = 'scoutkaren.se'
 $conf.EnableTimingLog = $true
+# Valfritt: visa Scoutnet-smeknamn i användarnas visningsnamn.
+$conf.IncludeNicknameInDisplayName = $true
 ```
 
 Följande inställningar kan även anges som parametrar till
 `New-SNSConfiguration`: `CredentialMemberlist`, `CredentialCustomlists`,
 `MailListSettings`, `Microsoft365GroupSettings`, `DomainName`,
-`LicenseAssignment`, `UserSyncMailListId`, `LogFilePath`, `JsonFileDirectory`,
-`SaveJsonFiles`, `EnableTimingLog`, `AllUsersGroupName`, `SignatureText`,
-`SignatureHtml`, `NewUserEmailSubject`, `NewUserEmailText`,
-`NewUserEmailContentType`, `NewUserInfoEmailSubject`, `NewUserInfoEmailText`,
-`NewUserInfoEmailContentType` och `DisabledAccountsAutoReplyText`.
+`LicenseAssignment`, `UserSyncMailListId`, `IncludeNicknameInDisplayName`,
+`LogFilePath`, `JsonFileDirectory`, `SaveJsonFiles`, `EnableTimingLog`,
+`AllUsersGroupName`, `SignatureText`, `SignatureHtml`, `NewUserEmailSubject`,
+`NewUserEmailText`, `NewUserEmailContentType`, `NewUserInfoEmailSubject`,
+`NewUserInfoEmailText`, `NewUserInfoEmailContentType` och
+`DisabledAccountsAutoReplyText`.
 Övriga inställningar i tabellen nedan ändras på objektet efter att det skapats.
 
 ### Inställningar
@@ -40,6 +43,7 @@ Följande inställningar kan även anges som parametrar till
 | `MailListSettings` | | Regler för [distributionsgrupper][distributionsgrupper]. |
 | `Microsoft365GroupSettings` | | Regler för [Microsoft 365-grupper][m365-grupper]. |
 | `EnableTimingLog` | `$false` | Loggar tidsåtgång för distributionsgruppernas synkronisering. |
+| `IncludeNicknameInDisplayName` | `$false` | Visar Scoutnet-smeknamn inom parentes mellan för- och efternamn i Office 365. |
 | `LogFilePath` | `scoutnetSync.log` | Sökväg till loggfilen. |
 | `SaveJsonFiles` | `$false` | Sparar nerladdad JSON från Scoutnet, se [Anonymisera nedladdade JSON-filer][anonymisera]. |
 | `JsonFileDirectory` | `ScoutnetJson` | Katalog för de sparade JSON-filerna. |
