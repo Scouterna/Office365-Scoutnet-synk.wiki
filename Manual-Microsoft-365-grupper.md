@@ -187,6 +187,14 @@ att medlemmarna synkats. Ett team måste ha en ägare, så `team_owners` krävs 
 Ägarna läggs till i gruppen innan teamet skapas. Ett nyskapat team kan ta en
 stund att bli tillgängligt, så skapandet görs om några gånger vid behov.
 
+När en medlem läggs till i Azure Automation använder synken Automation-kontots
+systemtilldelade hanterade identitet. Teams kan därför visa ett meddelande som
+`Scoutnet-sync added you to "It-Gruppen" team`. Namnet i meddelandet är
+identitetens namn och är normalt samma som Automation-kontots namn. Det är
+alltså inte teamets namn eller ett separat namn som anges i
+`Microsoft365GroupSettings`. Om synken i stället körs interaktivt på en dator
+visar Teams namnet på det inloggade kontot.
+
 - Pekar regeln ut en grupp som redan är ett team lämnas teamet som det är, och
   medlemmarna synkas som för andra grupper.
 - Ägare av gruppen tas aldrig bort, vilket skyddar teamets administratörer.
