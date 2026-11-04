@@ -12,6 +12,7 @@
   - [Användarkonton](Manual-Användarkonton)
   - [Distributionsgrupper](Manual-Distributionsgrupper)
   - [Microsoft 365-grupper](Manual-Microsoft-365-grupper)
+  - [Delade mailboxar](Manual-Delade-mailboxar)
   - [Obligatoriska moment](Manual-Obligatoriska-moment)
   - [Sammanfattning av körningen](Manual-Körningssammanfattning)
 

@@ -41,6 +41,7 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
   - [Användarkonton][manual-users]
   - [Distributionsgrupper][manual-distribution]
   - [Microsoft 365-grupper][manual-m365]
+  - [Delade mailboxar][manual-shared]
   - [Obligatoriska moment][manual-moments]
 
 ## Hjälp
@@ -65,6 +66,7 @@ Wikin innehåller instruktioner för installation, konfiguration och användning
 [manual-users]: Manual-Användarkonton
 [manual-distribution]: Manual-Distributionsgrupper
 [manual-m365]: Manual-Microsoft-365-grupper
+[manual-shared]: Manual-Delade-mailboxar
 [manual-moments]: Manual-Obligatoriska-moment
 [support]: Support
 [new-version]: Ny-version

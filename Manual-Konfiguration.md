@@ -22,7 +22,8 @@ $conf.IncludeNicknameInDisplayName = $true
 
 Följande inställningar kan även anges som parametrar till
 `New-SNSConfiguration`: `CredentialMemberlist`, `CredentialCustomlists`,
-`MailListSettings`, `Microsoft365GroupSettings`, `DomainName`,
+`MailListSettings`, `Microsoft365GroupSettings`, `SharedMailboxSettings`,
+`DomainName`,
 `LicenseAssignment`, `UserSyncMailListId`, `IncludeNicknameInDisplayName`,
 `LogFilePath`, `JsonFileDirectory`, `SaveJsonFiles`, `EnableTimingLog`,
 `AllUsersGroupName`, `SignatureText`, `SignatureHtml`, `NewUserEmailSubject`,
@@ -42,6 +43,7 @@ Följande inställningar kan även anges som parametrar till
 | `CredentialCustomlists` | | Uppgifter för `api/group/customlists` i Scoutnet. |
 | `MailListSettings` | | Regler för [distributionsgrupper][distributionsgrupper]. |
 | `Microsoft365GroupSettings` | | Regler för [Microsoft 365-grupper][m365-grupper]. |
+| `SharedMailboxSettings` | | Regler för [delade mailboxar][delade-mailboxar]. |
 | `EnableTimingLog` | `$false` | Loggar tidsåtgång för distributionsgruppernas synkronisering. |
 | `IncludeNicknameInDisplayName` | `$false` | Visar Scoutnet-smeknamn inom parentes mellan för- och efternamn i Office 365. |
 | `LogFilePath` | `scoutnetSync.log` | Sökväg till loggfilen. |
@@ -124,6 +126,7 @@ Disconnect-SnSOffice365
 [anvandarkonton]: Manual-Användarkonton
 [distributionsgrupper]: Manual-Distributionsgrupper
 [m365-grupper]: Manual-Microsoft-365-grupper
+[delade-mailboxar]: Manual-Delade-mailboxar
 [moment]: Manual-Obligatoriska-moment
 [anonymisera]: Anonymisera-nedladdade-JSON-filer
 [mailboxmessageconfiguration]: https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps

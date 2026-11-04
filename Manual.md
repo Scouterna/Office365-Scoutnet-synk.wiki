@@ -11,6 +11,8 @@ Manualen är uppdelad i följande kapitel:
   distributionsgrupper med e-postlistor och roller i Scoutnet.
 - [Microsoft 365-grupper][m365-grupper] - skapa och synkronisera
   Microsoft 365-grupper, säkerhetsgrupper och Teams-team.
+- [Delade mailboxar][delade-mailboxar] - skapa och synkronisera delade
+  mailboxar med Full Access och Skicka som-rättigheter.
 - [Rapport över obligatoriska moment][moment] - rapport över Trygga möten och
   registerutdrag.
 - [Sammanfattning av körningen][sammanfattning] - kort sammanfattning att
@@ -20,5 +22,6 @@ Manualen är uppdelad i följande kapitel:
 [anvandarkonton]: Manual-Användarkonton
 [distributionsgrupper]: Manual-Distributionsgrupper
 [m365-grupper]: Manual-Microsoft-365-grupper
+[delade-mailboxar]: Manual-Delade-mailboxar
 [moment]: Manual-Obligatoriska-moment
 [sammanfattning]: Manual-Körningssammanfattning
