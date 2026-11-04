@@ -104,7 +104,7 @@ bör du först kontrollera att Microsoft Graph-modulerna och
 
 Enklast är att använda [`updateraAzureOffice365ScoutnetSync.ps1`][updatera-azure-script]
 för att lägga till en ny `RuntimeEnvironment` i befintlig `AutomationAccount`. Skriptet
-skapar `RuntimeEnvironment` `PowerShell-7.6-Office365-Scoutnet-synk` som sedan kan
+skapar `RuntimeEnvironment` `PowerShell-7-6-Office365-Scoutnet-synk` som sedan kan
 väljas för att köra runbooken i. Det här påverkar inte nuvarande miljö. Om en
 ny runbook skapas går det att växla mellan den gamla och den nya versionen.
 

@@ -87,7 +87,7 @@ Standardpaketen anges uttryckligen till Az `15.1.0` och Azure CLI `2.77.0`.
 ## Skapa och köra en runbook i [Microsoft Azure][azure-portal]
 
 1. I Azure automation skapa runbooken `MaillistSynk` för synkroniseringen.
-    Typen ska vara `PowerShell` och `Runtime Environment` `PowerShell-7.6-Office365-Scoutnet-synk`.
+    Typen ska vara `PowerShell` och `Runtime Environment` `PowerShell-7-6-Office365-Scoutnet-synk`.
 1. Kopiera koden från exemplet:
 
    [MaillistSynk.ps1][maillist-synk]
