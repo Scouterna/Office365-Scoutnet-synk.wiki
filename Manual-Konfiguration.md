@@ -69,6 +69,15 @@ Följande inställningar kan även anges som parametrar till
 | `MandatoryMomentValidityYears` | `3` | Giltighetstid i år. |
 | `MandatoryMomentCourseDescription`, `MandatoryMomentPoliceCheckDescription` | | Beskrivningar i rapporten. |
 | `MandatoryMomentExcludedRoles` | tom | Roller som inte ensamma ger en plats i rapporten. |
+| `MandatoryMomentCourseExemptMembers`, `MandatoryMomentPoliceCheckExemptMembers` | tom | Medlemsnummer som undantas för Trygga möten respektive Registerutdrag. |
+| `MandatoryMomentReminderFrequency` | tom | `Monthly`, `Weekly` eller `Daily`. Tom betyder `MandatoryMomentReportFrequency`. |
+| `MandatoryMomentReminderMinimumAge`, `MandatoryMomentReminderValidityYears` | `0` | Egen åldersgräns och giltighetstid för påminnelserna. `0` betyder rapportens värden. |
+| `MandatoryMomentReminderExcludedRoles` | tom | Egna undantagna roller för påminnelserna. Tom betyder `MandatoryMomentExcludedRoles`. |
+| `MandatoryMomentReminderDaysBefore` | `30` | Dagar innan giltighetstiden går ut som påminnelsen börjar skickas. |
+| `MandatoryMomentReminderCc` | tom | Adresser som får kopia på påminnelserna. |
+| `MandatoryMomentReminderSubject`, `MandatoryMomentReminderHeading`, `MandatoryMomentReminderIntro`, `MandatoryMomentReminderFooter` | | Ämne, rubrik, inledning och avslutning i påminnelsen. |
+| `MandatoryMomentCourseReminderText`, `MandatoryMomentCourseReminderLinks` | | Text och länkar för Trygga möten i påminnelsen. |
+| `MandatoryMomentPoliceCheckReminderText`, `MandatoryMomentPoliceCheckReminderLinks` | | Text och länkar för Registerutdrag i påminnelsen. |
 
 `ApiGroupMemberlistCache` används internt av modulen för att inte hämta samma
 medlemslista flera gånger och ska inte ändras.
@@ -128,5 +137,6 @@ Disconnect-SnSOffice365
 [m365-grupper]: Manual-Microsoft-365-grupper
 [delade-mailboxar]: Manual-Delade-mailboxar
 [moment]: Manual-Obligatoriska-moment
+[moment-paminnelser]: Manual-Obligatoriska-moment#påminnelser-till-ledare
 [anonymisera]: Anonymisera-nedladdade-JSON-filer
 [mailboxmessageconfiguration]: https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps

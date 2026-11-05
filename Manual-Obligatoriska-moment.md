@@ -32,4 +32,108 @@ Rapporten skickas en gång per period enligt
 igen så behöver info om när senaste körningen sparas. [`MaillistSynk.ps1`][maillist-synk] har
 exempel på hur den informationen kan sparas.
 
+### Undantag för enskilda medlemmar
+
+Medlemmar som kommer med i rapporten men som inte behöver göra ett moment, eller
+där det hanteras på annat sätt, kan undantas med medlemsnummer. Det finns en
+lista för varje moment:
+
+```powershell
+$conf.MandatoryMomentCourseExemptMembers = @("1234", "5678")      # Trygga möten
+$conf.MandatoryMomentPoliceCheckExemptMembers = @("1234")         # Registerutdrag
+```
+
+Undantaget gäller bara det momentet och både rapporten och påminnelserna.
+Medlemmen kan alltså fortfarande vara med för det andra momentet.
+
+## Påminnelser till ledare
+
+Funktionen `Send-SNSMandatoryMomentReminder` skickar ett mail till varje ledare
+som behöver göra eller förnya ett moment. Ledaren får ett enda mail som listar
+alla moment som behöver åtgärdas, med datum för när momentet senast utfördes
+och när giltighetstiden går ut. Anropet finns i [`MaillistSynk.ps1`][maillist-synk].
+
+Påminnelserna använder som standard samma urval som rapporten: frekvensen
+`MandatoryMomentReportFrequency`, åldersgränsen `MandatoryMomentMinimumAge`,
+giltighetstiden `MandatoryMomentValidityYears` och
+`MandatoryMomentExcludedRoles`. Vill du ha andra värden för påminnelserna
+anger du motsvarande inställning nedan. Är den inte konfigurerad (tom eller `0`)
+används rapportens värde. Avsändare är `EmailFromAddress`.
+Mailet skickas till medlemmens `email` i Scoutnet, och till
+`contact_alt_email` om huvudadressen saknas. Saknas båda loggas en varning och
+medlemmen hoppas över.
+
+Inget skickas förrän anropet i körskriptet är avkommenterat (det är
+kommenterat som standard). Inställningar:
+
+| Inställning | Standard | Beskrivning |
+| --- | --- | --- |
+| `MandatoryMomentReminderFrequency` | tom | `Monthly` (den 1:a), `Weekly` (måndag) eller `Daily`. Tom betyder `MandatoryMomentReportFrequency` |
+| `MandatoryMomentReminderMinimumAge` | `0` | Åldersgräns. `0` betyder `MandatoryMomentMinimumAge` |
+| `MandatoryMomentReminderValidityYears` | `0` | Giltighetstid i år. `0` betyder `MandatoryMomentValidityYears` |
+| `MandatoryMomentReminderExcludedRoles` | tom | Roller som inte ska påminnas. Tom betyder `MandatoryMomentExcludedRoles` |
+| `MandatoryMomentReminderDaysBefore` | `30` | Antal dagar innan giltighetstiden går ut som påminnelsen börjar skickas. `0` betyder först när momentet har gått ut |
+| `MandatoryMomentReminderCc` | tom | Adresser, till exempel ansvariga, som får kopia på varje påminnelse |
+
+Alla som behöver en påminnelse får den vid varje körning som är aktuell enligt
+frekvensen, tills momentet är utfört. Tidpunkten för senaste körningen sparas i
+Automation-variabeln `MandatoryMomentReminderLastSent`, på samma sätt som för
+rapporten. Ett misslyckat utskick till en medlem loggas som fel och stoppar inte
+övriga. Antalet skickade påminnelser visas i
+[sammanfattningen av körningen][sammanfattning].
+
+### Texterna i mailet
+
+Texterna i modulen är korta och ska ändras så att mailet blir komplett.
+`{FirstName}`, `{LastName}` och `{Name}` ersätts med medlemmens namn. All text
+visas som vanlig text, och radbrytningar bevaras.
+
+| Inställning | Beskrivning |
+| --- | --- |
+| `MandatoryMomentReminderSubject` | Ämnesrad |
+| `MandatoryMomentReminderHeading` | Rubrik i mailet |
+| `MandatoryMomentReminderIntro` | Inledande text |
+| `MandatoryMomentCourseReminderText` | Text för Trygga möten |
+| `MandatoryMomentCourseReminderLinks` | Länkar till informationssidor om Trygga möten |
+| `MandatoryMomentPoliceCheckReminderText` | Text för Registerutdrag |
+| `MandatoryMomentPoliceCheckReminderLinks` | Länkar till informationssidor om registerutdrag |
+| `MandatoryMomentReminderFooter` | Avslutande text, till exempel kontaktuppgifter |
+
+Länkar anges som `Text|https://...` eller bara som en webbadress. Endast
+adresser som börjar med `http://` eller `https://` godtas, och ett felaktigt
+värde ger ett fel innan något skickas.
+
+```powershell
+$conf.MandatoryMomentReminderDaysBefore = 60
+$conf.MandatoryMomentReminderCc = @("ansvarig@example.se")
+$conf.MandatoryMomentReminderSubject = "Dags att förnya dina obligatoriska moment"
+$conf.MandatoryMomentReminderIntro = "Hej {FirstName}! Scoutkåren behöver att du gör eller förnyar följande moment."
+$conf.MandatoryMomentCourseReminderText = "Trygga möten: gör om kursen i Scouternas utbildningsportal."
+$conf.MandatoryMomentCourseReminderLinks = @("Om Trygga möten|https://example.se/trygga-moten")
+$conf.MandatoryMomentPoliceCheckReminderText = "Registerutdrag: begär ett nytt utdrag ur belastningsregistret."
+$conf.MandatoryMomentPoliceCheckReminderLinks = @("Så gör du|https://example.se/registerutdrag")
+$conf.MandatoryMomentReminderFooter = "Hälsningar scoutkåren"
+```
+
+Anropet i en runbook, som sparar tidpunkten när påminnelserna har hanterats:
+
+```powershell
+$lastSent = Get-AutomationVariable -Name 'MandatoryMomentReminderLastSent'
+if (Send-SNSMandatoryMomentReminder -Configuration $conf -LastSentValue $lastSent)
+{
+    Set-AutomationVariable -Name 'MandatoryMomentReminderLastSent' -Value (Get-Date -Format 'o')
+}
+```
+
+Testa först med testadressen: `-TestEmailAddress` skickar alla påminnelser till
+den angivna adressen i stället för till medlemmarna, och
+`MandatoryMomentReminderCc` används inte. Ett varningsmeddelande loggas.
+Tidpunkten sparas som vanligt, så använd `-LastSentValue` med ett gammalt datum
+vid upprepade test.
+
+```powershell
+Send-SNSMandatoryMomentReminder -Configuration $conf -LastSentValue "0001-01-01T00:00:00" -TestEmailAddress "test@example.se"
+```
+
+[sammanfattning]: Manual-Körningssammanfattning
 [maillist-synk]: ../blob/master/MaillistSynk.ps1

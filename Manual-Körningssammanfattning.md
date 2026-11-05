@@ -28,7 +28,11 @@ Har du ett eget körskript lägger du till samma anrop där loggen läses in.
   inaktiveras, samt hur många som skapades, uppdaterades, inaktiverades och
   aktiverades.
 - **Microsoft 365-grupper** - oförändrade grupper och skapade Teams-team.
+- **Delade mailboxar** - skapade och oförändrade mailboxar samt antal
+  rättigheter som lagts till och tagits bort.
 - **Rapport över obligatoriska moment** - om rapporten skickades.
+- **Påminnelser om obligatoriska moment** - antal skickade påminnelser. Raden
+  visas bara när påminnelserna har körts.
 - **Fel och varningar** - alla listas. Lika meddelanden slås ihop och visas
   med antal, till exempel `(x5)`.
 

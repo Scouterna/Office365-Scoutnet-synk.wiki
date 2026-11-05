@@ -13,8 +13,8 @@ Manualen är uppdelad i följande kapitel:
   Microsoft 365-grupper, säkerhetsgrupper och Teams-team.
 - [Delade mailboxar][delade-mailboxar] - skapa och synkronisera delade
   mailboxar med Full Access och Skicka som-rättigheter.
-- [Rapport över obligatoriska moment][moment] - rapport över Trygga möten och
-  registerutdrag.
+- [Rapport och påminnelser om obligatoriska moment][moment] - rapport över
+  Trygga möten och registerutdrag, samt påminnelser till ledare.
 - [Sammanfattning av körningen][sammanfattning] - kort sammanfattning att
   lägga först i mailet med loggen.
 
