@@ -76,10 +76,10 @@ kommenterat som standard). Inställningar:
 | `MandatoryMomentReminderCc` | tom | Adresser, till exempel ansvariga, som får kopia på varje påminnelse |
 
 Alla som behöver en påminnelse får den vid varje körning som är aktuell enligt
-frekvensen, tills momentet är utfört. Tidpunkten för senaste körningen sparas i
-Automation-variabeln `MandatoryMomentReminderLastSent`, på samma sätt som för
-rapporten. Ett misslyckat utskick till en medlem loggas som fel och stoppar inte
-övriga. Antalet skickade påminnelser visas i
+frekvensen, tills momentet är utfört. Rapport och påminnelser använder ett
+gemensamt senast-körd-datum i Automation-variabeln
+`MandatoryMomentReportLastSent`. Ett misslyckat utskick till en medlem loggas
+som fel och stoppar inte övriga. Antalet skickade påminnelser visas i
 [sammanfattningen av körningen][sammanfattning].
 
 ### Texterna i mailet
@@ -115,24 +115,32 @@ $conf.MandatoryMomentPoliceCheckReminderLinks = @("Så gör du|https://example.s
 $conf.MandatoryMomentReminderFooter = "Hälsningar scoutkåren"
 ```
 
-Anropet i en runbook, som sparar tidpunkten när påminnelserna har hanterats:
+`Invoke-SNSMandatoryMomentReportAndReminder` kör både rapporten och påminnelserna
+som standard. Den returnerar ett datum när minst en av funktionerna har
+hanterats; spara detta gemensamma datum i `MandatoryMomentReportLastSent`.
+Påminnelserna och rapporten använder samma kördatum. Om deras frekvenser skiljer
+sig loggas en varning och båda följer rapportens frekvens. `-NoReport` eller
+`-NoReminder` stänger av respektive del. För en testkörning av påminnelserna kan
+`-TestEmailAddress` anges.
 
 ```powershell
-$lastSent = Get-AutomationVariable -Name 'MandatoryMomentReminderLastSent'
-if (Send-SNSMandatoryMomentReminder -Configuration $conf -LastSentValue $lastSent)
+$lastSent = Get-AutomationVariable -Name 'MandatoryMomentReportLastSent'
+$lastSentDate = Invoke-SNSMandatoryMomentReportAndReminder -Configuration $conf -LastSentValue $lastSent
+if ($null -ne $lastSentDate)
 {
-    Set-AutomationVariable -Name 'MandatoryMomentReminderLastSent' -Value (Get-Date -Format 'o')
+    Set-AutomationVariable -Name 'MandatoryMomentReportLastSent' -Value $lastSentDate.ToString('o')
 }
 ```
 
 Testa först med testadressen: `-TestEmailAddress` skickar alla påminnelser till
 den angivna adressen i stället för till medlemmarna, och
 `MandatoryMomentReminderCc` används inte. Ett varningsmeddelande loggas.
-Tidpunkten sparas som vanligt, så använd `-LastSentValue` med ett gammalt datum
-vid upprepade test.
+Lägg till `-NoReport` om rapporten inte ska skickas under testet. Vid upprepade
+test anges ett gammalt värde för `-LastSentValue`.
 
 ```powershell
-Send-SNSMandatoryMomentReminder -Configuration $conf -LastSentValue "0001-01-01T00:00:00" -TestEmailAddress "test@example.se"
+Invoke-SNSMandatoryMomentReportAndReminder -Configuration $conf -NoReport `
+    -LastSentValue "0001-01-01T00:00:00" -TestEmailAddress "test@example.se"
 ```
 
 [sammanfattning]: Manual-Körningssammanfattning
