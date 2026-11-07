@@ -5,6 +5,8 @@ i Exchange Online utifrån regler i `$conf.SharedMailboxSettings` i
 [`MaillistSynk.ps1`][maillist-synk]. Vem som får använda mailboxen styrs av
 Scoutnets maillistor eller av roller på avdelningar eller i scoutkåren, på
 samma sätt som för [Microsoft 365-grupper][m365-grupper].
+Mailboxar kan också hanteras utan Scoutnet-koppling genom att ange
+användarna direkt i `keep_members`.
 
 En delad mailbox passar när många behöver läsa och svara på samma
 e-postadress, till exempel `kassor@example.se`. Den behöver ingen licens.
@@ -16,6 +18,8 @@ Generella regler:
 - Saknas mailboxen skapas den som en delad mailbox. Mailboxen identifieras via
   `mail_nickname` (aliaset). Finns aliaset men tillhör en mailbox som inte är
   delad, eller finns flera träffar, ges ett fel och inget ändras.
+- Om `source` utelämnas styrs rättigheterna helt av `keep_members`, och ingen
+  Scoutnet-data hämtas.
 - Rättigheterna synkas vid varje körning. Personer som inte längre matchar
   reglerna får sina rättigheter borttagna.
 - En medlem som matchar en regel men saknar Microsoft 365-konto med mailbox
@@ -24,7 +28,10 @@ Generella regler:
   `CustomAttribute1`.
 - Endast rättigheter för användare med Microsoft 365-konto tas bort. Grupper,
   `NT AUTHORITY\SELF` och okända poster lämnas orörda. Användare i
-  `keep_members` behåller sina rättigheter även om de inte matchar reglerna.
+  `keep_members` får de konfigurerade rättigheterna och behåller dem även om
+  de inte matchar Scoutnet-regeln.
+- Rättigheter för andra användare med Microsoft 365-
+  mailbox tas bort; grupper och okända poster lämnas orörda.
 
 ### SharedMailboxSettings
 
@@ -45,7 +52,7 @@ Fält som gäller alla regler:
 
 | Fält | Krävs | Beskrivning |
 | --- | --- | --- |
-| `source` | Ja | `mail_list`, `troop_roles` eller `group_roles` |
+| `source` | I vanliga fall | `mail_list`, `troop_roles` eller `group_roles`. Kan utelämnas när `keep_members` används för att styra mailboxen utan Scoutnet |
 | `mail_nickname` | Ja | Mailboxens alias. Tillåtna tecken är bokstäver, siffror, `.`, `_` och `-`. Måste vara unikt bland reglerna |
 | `email_address` | Nej | Mailboxens adress. Standard är `mail_nickname@DomainName`, så antingen `email_address` eller `DomainName` måste finnas |
 | `full_access` | Nej | `$true` (standard) hanterar Full Access (läsa och skicka) |
@@ -53,7 +60,7 @@ Fält som gäller alla regler:
 | `auto_mapping` | Nej | `$true` (standard) gör att mailboxen visas automatiskt i Outlook |
 | `hidden_from_address_list` | Nej | `$true` eller `$false` för att dölja eller visa i adresslistor. Utelämnat ändras inte |
 | `copy_sent_items` | Nej | `$true` eller `$false` för att spara skickade meddelanden i den delade mailboxen. Utelämnat ändras inte |
-| `keep_members` | Nej | Lista med användarnamn (UPN) eller objekt-ID som aldrig får rättigheter borttagna |
+| `keep_members` | Nej, men krävs om `source` utelämnas | Lista med användarnamn (UPN) eller Microsoft 365-objekt-ID. Användarna får de konfigurerade rättigheterna och förlorar dem inte vid synkningen |
 
 Fälten för respektive källa (`scoutnet_list_id`, `member_type`, `roles`,
 `troops` med flera) är samma som i [Microsoft 365-grupper][m365-grupper].
@@ -64,6 +71,22 @@ Fälten för respektive källa (`scoutnet_list_id`, `member_type`, `roles`,
 - Alla regler kontrolleras innan något hämtas eller ändras, så en felaktig
   konfiguration ger ett fel utan att några mailboxar har påverkats.
 - Skicka för (Send on behalf) hanteras inte.
+
+För en mailbox utan direkt Scoutnet-koppling utelämnas `source`; ange i stället
+alla användare som ska ha mailboxrättigheter i `keep_members`. UPN eller
+Microsoft 365-objekt-ID kan användas:
+
+```powershell
+'Extern' = @{
+    mail_nickname = 'extern'
+    keep_members = @('person@example.se', 'Microsoft-365-objekt-ID')
+}
+```
+
+I detta läge hämtas ingen Scoutnet-information. De användare som anges får
+Full Access och Send As enligt inställningarna `full_access` och `send_as`
+(båda `$true` som standard). Andra användare som har Microsoft 365-mailbox
+förlorar dessa rättigheter; grupper och okända poster påverkas inte.
 
 ### Exempel
 

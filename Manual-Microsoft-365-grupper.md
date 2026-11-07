@@ -4,7 +4,8 @@ Funktionen `Update-SNMicrosoft365Group` skapar och synkroniserar
 Microsoft 365-grupper (och valfritt Teams-team) utifrån regler i
 `$conf.Microsoft365GroupSettings` i [`MaillistSynk.ps1`][maillist-synk].
 Grupperna kan styras av Scoutnets maillistor eller av roller på avdelningar
-eller i scoutkåren.
+eller i scoutkåren. Grupper kan också hanteras utan Scoutnet-koppling genom
+att ange medlemmarna direkt i `keep_members`.
 
 Generella regler:
 
@@ -18,8 +19,11 @@ Generella regler:
   en ledare som är för ung för ett eget konto, skrivs till loggen och hoppas
   över. Kopplingen mellan Scoutnet och kontot görs via medlemsnumret som
   användarsynkroniseringen sparar i `CustomAttribute1`.
-- Ägare av gruppen tas aldrig bort, och befintliga medlemmar som finns i
-  `keep_members` får vara kvar även om de inte matchar reglerna.
+- Ägare av gruppen tas aldrig bort. Medlemmar i `keep_members` läggs till om
+  de saknas och tas aldrig bort, även om de inte matchar Scoutnet-regeln.
+- Om `source` utelämnas styrs gruppens medlemskap helt av `keep_members`, och
+  ingen Scoutnet-data hämtas.
+- Andra medlemmar tas bort vid synkningen, utom gruppens ägare.
 
 ### Microsoft365GroupSettings
 
@@ -39,16 +43,31 @@ Fält som gäller alla regler:
 
 | Fält | Krävs | Beskrivning |
 | --- | --- | --- |
-| `source` | Ja | `mail_list`, `troop_roles` eller `group_roles` |
+| `source` | I vanliga fall | `mail_list`, `troop_roles` eller `group_roles`. Kan utelämnas när `keep_members` används för att styra gruppen utan Scoutnet |
 | `mail_nickname` | Ja | Gruppens alias. Måste vara unikt i Microsoft 365 |
 | `description` | Nej | Beskrivning som används när gruppen skapas |
 | `group_type` | Nej | `microsoft365` (standard) eller `security` för en säkerhetsgrupp |
-| `keep_members` | Nej | Lista med användarnamn (UPN) eller objekt-ID som aldrig tas bort |
+| `keep_members` | Nej, men krävs om `source` utelämnas | Lista med användarnamn (UPN) eller objekt-ID. Medlemmarna läggs till om de saknas och tas aldrig bort |
 | `create_team` | Nej | `$true` för att även göra gruppen till ett Teams-team |
 | `team_owners` | Om `create_team` | Lista med användarnamn (UPN) eller objekt-ID som blir ägare |
 
 Alla regler kontrolleras innan något hämtas eller ändras, så en felaktig
 konfiguration ger ett fel utan att några grupper har påverkats.
+
+För en grupp utan direkt Scoutnet-koppling utelämnas `source`; ange i stället
+alla medlemmar som ska finnas i gruppen i `keep_members`. Användarnas UPN eller
+Microsoft 365-objekt-ID kan anges:
+
+```powershell
+'Extern arbetsgrupp' = @{
+    mail_nickname = 'extern-arbetsgrupp'
+    keep_members = @('person@example.org', 'Microsoft-365-objekt-ID')
+}
+```
+
+I detta läge hämtas ingen Scoutnet-information. Gruppen skapas om den saknas,
+och vid varje körning läggs saknade `keep_members` till. Medlemmar som inte
+finns i listan tas bort, förutom gruppens ägare.
 
 #### source = mail_list
 
@@ -183,7 +202,8 @@ säkerhetsgrupp lämnas orörd med ett felmeddelande.
 ### Teams
 
 Med `create_team = $true` görs gruppen även till ett Microsoft Teams-team efter
-att medlemmarna synkats. Ett team måste ha en ägare, så `team_owners` krävs när `create_team` används.
+att medlemmarna synkats. Ett team måste ha en ägare,
+så `team_owners` krävs när `create_team` används.
 Ägarna läggs till i gruppen innan teamet skapas. Ett nyskapat team kan ta en
 stund att bli tillgängligt, så skapandet görs om några gånger vid behov.
 
