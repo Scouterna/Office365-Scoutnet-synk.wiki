@@ -194,8 +194,7 @@ och gruppen hoppas över, medan övriga listor synkas som vanligt. Nyckeln för
 regeln är normalt gruppens e-postadress, därför behövs `display_name` för ett
 läsbart namn. Med
 `"allow_external_senders" = $true` kan även externa avsändare mejla gruppen
-(`RequireSenderAuthenticationEnabled = $false`). Det sätts bara när gruppen
-skapas, inte på befintliga grupper. En befintlig grupp av
+(`RequireSenderAuthenticationEnabled = $false`). En befintlig grupp av
 annan typ lämnas orörd och ett fel loggas.
 
 ```powershell
@@ -206,6 +205,38 @@ annan typ lämnas orörd och ett fel loggas.
     "mail_nickname" = "sakerhet-sparar-ledare";
     "troops" = @(@{ name = "Spårarna"; roles = "*" });
     "ledare_synk_option" = "@";
+};
+```
+
+#### Gruppinställningar (delegater, godkännande och leveranshantering)
+
+Följande inställningar sätts på alla grupper som hanteras av modulen, även
+befintliga. Bara värden som skiljer sig ändras.
+
+| Inställning | Standard | Beskrivning |
+|---|---|---|
+| `allow_external_senders` | `$true` | Tillåt meddelanden från personer både inom och utanför organisationen. Sätt `$false` för att bara tillåta interna avsändare. |
+| `send_as` | ingen | Lista med konton, maillistor eller säkerhetsgrupper som får skicka som gruppen (Send As). Behörigheter läggs bara till, aldrig bort. |
+| `require_moderation` | oförändrat | `$true`/`$false`: kräv godkännande av moderator för meddelanden till gruppen. |
+| `moderators` | oförändrat | Lista med konton, maillistor eller säkerhetsgrupper som modererar gruppen. |
+| `bypass_moderation` | oförändrat | Lista med avsändare (konton, maillistor eller säkerhetsgrupper) som inte behöver godkännande. |
+| `moderation_notification` | `Never` | Meddela avsändare om meddelandet inte godkänns: `Never`, `Internal` eller `Always`. |
+| `member_join_restriction` | `Closed` | Gå med i gruppen: `Closed`, `Open` eller `ApprovalRequired`. |
+| `member_depart_restriction` | `Closed` | Lämna gruppen: `Closed` eller `Open`. |
+
+Standardvärdet för medlemskap är `Closed` eftersom listorna normalt bara ska
+hanteras via Scoutnet-synkroniseringen. Listorna (`send_as`, `moderators`,
+`bypass_moderation`) skrivs över i Exchange när de anges.
+
+```powershell
+"styrelsen@example.org" = @{
+    "source" = "group_roles";
+    "roles" = @("ordförande");
+    "send_as" = @("kansli@example.org");
+    "require_moderation" = $true;
+    "moderators" = @("moderator@example.org");
+    "bypass_moderation" = @("ordforande@example.org");
+    "allow_external_senders" = $false;
 };
 ```
 
