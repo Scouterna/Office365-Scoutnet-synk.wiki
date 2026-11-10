@@ -26,11 +26,15 @@ tre åren. Saknat datum räknas som att momentet aldrig utförts. Dessa regler k
 skicka rapporten. Medlemmar utan födelsedatum kan inte ålderskontrolleras och
 tas inte med.
 
-Rapporten skickas en gång per period enligt
-`$conf.MandatoryMomentReportFrequency`: `Monthly` (standard, endast den 1:a),
-`Weekly` (måndagar) eller `Daily`. För att hålla koll på om rapporten ska göras
-igen så behöver info om när senaste körningen sparas. [`MaillistSynk.ps1`][maillist-synk] har
-exempel på hur den informationen kan sparas.
+Rapporten skickas enligt `$conf.MandatoryMomentReportFrequency`: `Monthly`
+(standard, när minst 30 dagar gått sedan senaste lyckade körning), `Weekly`
+(när minst 7 dagar gått) eller `Daily` (högst en gång per dag). Rapporten
+skickas vid första synkkörningen när tidsgränsen passerat. Om synken till
+exempel körs var tredje dag skickas en månadsrapport vid första körningen efter
+30 dagar, och en veckorapport vid första körningen efter 7 dagar. För att hålla
+koll på när rapporten ska skickas igen behöver datumet för senaste körningen sparas.
+[`MaillistSynk.ps1`][maillist-synk] har exempel på hur den informationen kan
+sparas.
 
 ### Undantag för enskilda medlemmar
 
@@ -68,7 +72,7 @@ kommenterat som standard). Inställningar:
 
 | Inställning | Standard | Beskrivning |
 | --- | --- | --- |
-| `MandatoryMomentReminderFrequency` | tom | `Monthly` (den 1:a), `Weekly` (måndag) eller `Daily`. Tom betyder `MandatoryMomentReportFrequency` |
+| `MandatoryMomentReminderFrequency` | tom | `Monthly` (minst 30 dagar sedan senaste körning), `Weekly` (minst 7 dagar sedan senaste körning) eller `Daily`. Tom betyder `MandatoryMomentReportFrequency` |
 | `MandatoryMomentReminderMinimumAge` | `0` | Åldersgräns. `0` betyder `MandatoryMomentMinimumAge` |
 | `MandatoryMomentReminderValidityYears` | `0` | Giltighetstid i år. `0` betyder `MandatoryMomentValidityYears` |
 | `MandatoryMomentReminderExcludedRoles` | tom | Roller som inte ska påminnas. Tom betyder `MandatoryMomentExcludedRoles` |
