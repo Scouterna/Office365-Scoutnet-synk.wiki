@@ -10,7 +10,7 @@ Beskrivningarna ställs in med `$conf.MandatoryMomentCourseDescription` och
 `$conf.MandatoryMomentPoliceCheckDescription`.
 Före varje tabell anges varför medlemmar tas med: åldersgränsen, kravet på en
 ej exkluderad roll samt att momentet saknas eller behöver förnyas enligt
-giltighetstiden.
+giltighetstiden eller upphör inom det konfigurerade antalet dagar.
 Roller som inte i sig ska göra att en medlem tas med kan anges i
 `$conf.MandatoryMomentExcludedRoles` som en lista med rollnamn. En medlem med
 minst en annan, ej exkluderad roll tas fortfarande med; rapporten visar då alla
@@ -22,7 +22,13 @@ Som standard omfattar rapporten medlemmar som är äldre än 15 år, har minst e
 roll i kåren eller på en avdelning och inte har utfört momentet inom de senaste
 tre åren. Saknat datum räknas som att momentet aldrig utförts. Dessa regler kan
 ändras med `$conf.MandatoryMomentMinimumAge` och
-`$conf.MandatoryMomentValidityYears`. Lämna mottagarlistan tom för att inte
+`$conf.MandatoryMomentValidityYears`. 
+
+Rapporten inkluderar även medlemmar vars moment upphör inom ett visst antal 
+dagar, vilket ställs in med `$conf.MandatoryMomentDaysBefore` (standard 30 dagar).
+Detta möjliggör att påminna i förväg innan giltighetstiden löper ut.
+
+Lämna mottagarlistan tom för att inte
 skicka rapporten. Medlemmar utan födelsedatum kan inte ålderskontrolleras och
 tas inte med.
 
@@ -35,6 +41,21 @@ exempel körs var tredje dag skickas en månadsrapport vid första körningen ef
 koll på när rapporten ska skickas igen behöver datumet för senaste körningen sparas.
 [`MaillistSynk.ps1`][maillist-synk] har exempel på hur den informationen kan
 sparas.
+
+### Inställningar för rapport
+
+| Inställning | Standard | Beskrivning |
+| --- | --- | --- |
+| `MandatoryMomentMinimumAge` | `15` | Åldersgräns. Medlemmar yngre än detta tas inte med i rapporten |
+| `MandatoryMomentValidityYears` | `3` | Giltighetstid i år för ett utfört moment |
+| `MandatoryMomentDaysBefore` | `30` | Antal dagar innan giltighetstiden går ut som medlemmar tas med i rapporten |
+| `MandatoryMomentReportFrequency` | `Monthly` | `Monthly`, `Weekly` eller `Daily` |
+| `MandatoryMomentExcludedRoles` | tom | Roller som inte ska orsaka att en medlem tas med |
+| `MandatoryMomentCourseExemptMembers` | tom | Medlemsnummer som är undantagna från Trygga möten |
+| `MandatoryMomentPoliceCheckExemptMembers` | tom | Medlemsnummer som är undantagna från Registerutdrag |
+| `MandatoryMomentCourseDescription` | beskrivande text | Text som visas ovanför Trygga möten-tabellen |
+| `MandatoryMomentPoliceCheckDescription` | beskrivande text | Text som visas ovanför Registerutdrag-tabellen |
+| `MandatoryMomentReportRecipients` | tom | Mailadresser som rapporten skickas till |
 
 ### Undantag för enskilda medlemmar
 
@@ -59,7 +80,7 @@ och när giltighetstiden går ut. Anropet finns i [`MaillistSynk.ps1`][maillist-
 
 Påminnelserna använder som standard samma urval som rapporten: frekvensen
 `MandatoryMomentReportFrequency`, åldersgränsen `MandatoryMomentMinimumAge`,
-giltighetstiden `MandatoryMomentValidityYears` och
+giltighetstiden `MandatoryMomentValidityYears`, `MandatoryMomentDaysBefore` och
 `MandatoryMomentExcludedRoles`. Vill du ha andra värden för påminnelserna
 anger du motsvarande inställning nedan. Är den inte konfigurerad (tom eller `0`)
 används rapportens värde. Avsändare är `EmailFromAddress`.
@@ -76,7 +97,7 @@ kommenterat som standard). Inställningar:
 | `MandatoryMomentReminderMinimumAge` | `0` | Åldersgräns. `0` betyder `MandatoryMomentMinimumAge` |
 | `MandatoryMomentReminderValidityYears` | `0` | Giltighetstid i år. `0` betyder `MandatoryMomentValidityYears` |
 | `MandatoryMomentReminderExcludedRoles` | tom | Roller som inte ska påminnas. Tom betyder `MandatoryMomentExcludedRoles` |
-| `MandatoryMomentReminderDaysBefore` | `30` | Antal dagar innan giltighetstiden går ut som påminnelsen börjar skickas. `0` betyder först när momentet har gått ut |
+| `MandatoryMomentReminderDaysBefore` | `0` | Antal dagar innan giltighetstiden går ut som påminnelsen börjar skickas. `0` betyder `MandatoryMomentDaysBefore` |
 | `MandatoryMomentReminderCc` | tom | Adresser, till exempel ansvariga, som får kopia på varje påminnelse |
 
 Alla som behöver en påminnelse får den vid varje körning som är aktuell enligt
@@ -108,7 +129,13 @@ adresser som börjar med `http://` eller `https://` godtas, och ett felaktigt
 värde ger ett fel innan något skickas.
 
 ```powershell
-$conf.MandatoryMomentReminderDaysBefore = 60
+# Grundinställningar för rapport och påminnelser
+$conf.MandatoryMomentMinimumAge = 15
+$conf.MandatoryMomentValidityYears = 3
+$conf.MandatoryMomentDaysBefore = 30  # Använd för både rapport och påminnelser
+
+# Inställningar specifika för påminnelser (använder rapportens värden om inte konfigurerat)
+$conf.MandatoryMomentReminderDaysBefore = 60  # Åsidosätter MandatoryMomentDaysBefore för påminnelser
 $conf.MandatoryMomentReminderCc = @("ansvarig@example.se")
 $conf.MandatoryMomentReminderSubject = "Dags att förnya dina obligatoriska moment"
 $conf.MandatoryMomentReminderIntro = "Hej {FirstName}! Scoutkåren behöver att du gör eller förnyar följande moment."
