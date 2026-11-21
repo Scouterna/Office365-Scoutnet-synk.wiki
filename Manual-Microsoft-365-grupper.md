@@ -50,6 +50,7 @@ Fält som gäller alla regler:
 | `keep_members` | Nej, men krävs om `source` utelämnas | Lista med användarnamn (UPN) eller objekt-ID. Medlemmarna läggs till om de saknas och tas aldrig bort |
 | `create_team` | Nej | `$true` för att även göra gruppen till ett Teams-team |
 | `team_owners` | Om `create_team` | Lista med användarnamn (UPN) eller objekt-ID som blir ägare |
+| `team_owners_role` | Nej | Rollnamn för att lägga till ytterligare ägare från medlemmar som matchar dessa roller. Om inga medlemmar matchar används `team_owners` enbart |
 
 Alla regler kontrolleras innan något hämtas eller ändras, så en felaktig
 konfiguration ger ett fel utan att några grupper har påverkats.
@@ -225,6 +226,10 @@ säkerhetsgrupp lämnas orörd med ett felmeddelande.
 Med `create_team = $true` görs gruppen även till ett Microsoft Teams-team efter
 att medlemmarna synkats. Ett team måste ha en ägare,
 så `team_owners` krävs när `create_team` används.
+Med `team_owners_role` kan dessutom ytterligare ägare läggas till automatiskt
+utifrån medlemmarnas roller i Scoutnet (för `troop_roles` eller `group_roles`).
+Om inga medlemmar matchar `team_owners_role` används enbart de uttryckligen
+angivna i `team_owners`.
 Ägarna läggs till i gruppen innan teamet skapas. Ett nyskapat team kan ta en
 stund att bli tillgängligt, så skapandet görs om några gånger vid behov.
 
