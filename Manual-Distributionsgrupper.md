@@ -72,6 +72,7 @@ $conf.MailListSettings = @{
         "scouter_synk_option" = ""; # Används inte för statiska listor
         "email_addresses" = "";
     };
+}
 ```
 
 #### scouter_synk_option
@@ -231,12 +232,21 @@ hanteras via Scoutnet-synkroniseringen. Listorna (`send_as`, `moderators`,
 ```powershell
 "styrelsen@example.org" = @{
     "source" = "group_roles";
-    "roles" = @("ordförande");
-    "send_as" = @("kansli@example.org");
+    "roles" = @(
+        'Kårordförande',
+        'Vice kårordförande',
+        'Kårkassör',
+        'Kårsekreterare'
+        'Kårstyrelseledamot'
+        'Kårstyrelsesuppleant',
+        'Utmanarscoutrepresentant'
+        'Medlemsregistrerare'
+    );
+    "send_as" = @("styrelsen@example.org");
     "require_moderation" = $true;
     "moderators" = @("moderator@example.org");
-    "bypass_moderation" = @("ordforande@example.org");
-    "allow_external_senders" = $false;
+    "bypass_moderation" = @("styrelsen@example.org");
+    "allow_external_senders" = $true;
 };
 ```
 
@@ -271,36 +281,32 @@ Automation-kontot, räcker. Kommandona `Get-TransportRule`, `New-TransportRule`
 och `Set-TransportRule` ingår i `$conf.commandNames`.
 
 ```powershell
-"krypen@example.org" = @{
-    "source" = "troop_roles";
-    "group_type" = "distribution";
-    "display_name" = "Krypen";
-    "mail_nickname" = "krypen";
-    "add_prefix" = $true;
-    "troops" = @(@{ name = "Krypen"; roles = "*" });
-    "ledare_synk_option" = "@";
-};
-"utmanarledare@example.org" = @{
-    "source" = "group_roles";
-    "add_prefix" = $true;
-    "prefix_text" = "[UL]";
-    "roles" = @("Utmanarledare");
-    "ledare_synk_option" = "@";
-};
-```
+$conf.MailListSettings = @{
+    # Maillista för avdelningen Krypen, baserat på medlemskap i
+    # avdelningen samt ledare med roll på avdelningen.
+    "krypen@example.org" = @{
+        "source" = "troop_roles";
+        "group_type" = "distribution";
+        "display_name" = "Krypen";
+        "mail_nickname" = "krypen";
+        "add_prefix" = $true;  # Kommer sätta prefixet [Krypen]
+        "troops" = @(@{ name = "Krypen";  id = "2"; roles = "*"; unit_members = $true });
+        "scouter_synk_option" = ""; # Alla adresser i scoutnet.
+        "ledare_synk_option" = "@";
+    };
 
-```powershell
-"Styrelsen" = @{
-    "source" = "group_roles";
-    "roles" = @("Ordförande", "Kassör");
-    "ledare_synk_option" = "@";
-};
-"Ledare Äventyrarna" = @{
-    "source" = "troop_roles";
-    "troops" = @(@{ name = "Äventyrarna"; id = "10"; roles = "*"; unit_members = $true });
-    "scouter_synk_option" = "p";
-    "ledare_synk_option" = "t";
-};
+    # Maillista för ledare på avdelningen Utmanarna.
+    "utmanarledare@example.org" = @{
+        "source" = "troop_roles";
+        "group_type" = "distribution";
+        "display_name" = "Utmanarledare";
+        "mail_nickname" = "utmanarledare";
+        "add_prefix" = $true;
+        "prefix_text" = "[UtmanarLedare]"; # Sätter eget prefix
+        "troops" = @(@{ name = "Utmanarna"; id = "10"; roles = "*"; unit_members = $false });
+        "ledare_synk_option" = "@";
+    };
+}
 ```
 
 ### Hur grupperna uppdateras

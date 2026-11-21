@@ -43,7 +43,7 @@ $conf.SharedMailboxSettings = @{
     'Kassören' = @{
         source = 'group_roles'
         mail_nickname = 'kassor'
-        roles = @('Kassör')
+        roles = @('Kårkassör')
     }
 }
 ```
@@ -88,17 +88,22 @@ Full Access och Send As enligt inställningarna `full_access` och `send_as`
 (båda `$true` som standard). Andra användare som har Microsoft 365-mailbox
 förlorar dessa rättigheter; grupper och okända poster påverkas inte.
 
-### Exempel
+### Komplett exempel för tre olika delade mailboxar
 
 ```powershell
 $conf.DomainName = 'example.se'
 $conf.SharedMailboxSettings = @{
+    # Mailbox där ledare med rollen `Kårkassör` är medlem.
     'Kassören' = @{
         source = 'group_roles'
         mail_nickname = 'kassor'
-        roles = @('Kassör')
+        roles = @('Kårkassör')
         copy_sent_items = $true
     }
+
+    # Delad mailbox för alla med roll på avdelningen spårarna.
+    # Kommer t.ex matcha rollerna 'Avdelningsledare', 'Ledare',
+    # 'Assisterande ledare' och 'Avdelningsadministratör'.
     'Info Spårarna' = @{
         source = 'troop_roles'
         mail_nickname = 'info-sparar'
@@ -106,6 +111,8 @@ $conf.SharedMailboxSettings = @{
         send_as = $false
         keep_members = @('admin@example.se')
     }
+
+    # Delat mailbox som synkas mot maillista 0001 i Scoutnet.
     'Kontakt' = @{
         source = 'mail_list'
         mail_nickname = 'kontakt'

@@ -129,6 +129,8 @@ roll på avdelningen tas inte med.
 }
 ```
 
+Enbart Avdelningsledare och Avdelningsadministratör.
+
 ```powershell
 'Avdelningsledare Äventyrarna' = @{
     source = 'troop_roles'
@@ -138,16 +140,24 @@ roll på avdelningen tas inte med.
         @{
             name = 'Äventyrarna'
             id = '2'
-            roles = @('Avdelningsledare', 'Ledare')
+            roles = @(
+                'Avdelningsledare',
+                'Avdelningsadministratör'
+            )
         }
     )
 }
 ```
 
-### Exempel: grupp och team för styrelsen
+### Exempel: grupp och team för styrelsen och en avdelning
 
-Styrelsen kan skapas utifrån roller på scoutkåren. Utmanarscoutrepresentant
-är också en styrelseroll och ska därför vara med.
+Två kompletta exempel för teams.
+
+Styrelsen kan skapas utifrån roller på scoutkåren.
+Följande exempel inkluderar vanliga styrelseroller.
+
+Teamsgrupp för alla med en roll på Äventyrarna (grupp id 2) kommer
+med i teams gruppen teams-ledare-aventyrarna.
 
 ```powershell
 $conf.Microsoft365GroupSettings = @{
@@ -156,13 +166,24 @@ $conf.Microsoft365GroupSettings = @{
         mail_nickname = 'styrelsen'
         description = 'Medlemmar med styrelseroller i scoutkåren'
         roles = @(
-            'Ordförande',
-            'Vice ordförande',
-            'Kassör',
-            'Sekreterare',
-            'Ledamot',
-            'Suppleant',
+            'Kårordförande',
+            'Vice kårordförande',
+            'Kårkassör',
+            'Kårsekreterare'
+            'Kårstyrelseledamot'
+            'Kårstyrelsesuppleant',
             'Utmanarscoutrepresentant'
+            'Medlemsregistrerare'
+        )
+        create_team = $true
+        team_owners = @('admin@example.org')
+    }
+    'Teams ledare Äventyrarna' = @{
+        source = 'troop_roles'
+        mail_nickname = 'teams-ledare-aventyrarna'
+        description = 'Alla med någon roll på Äventyrarna'
+        troops = @(
+            @{ name = 'Äventyrarna'; id = '2'; roles = '*' }
         )
         create_team = $true
         team_owners = @('admin@example.org')
@@ -170,7 +191,7 @@ $conf.Microsoft365GroupSettings = @{
 }
 ```
 
-Gruppen `Styrelsen` skapas första gången synken körs. Anropet görs i
+Grupperna skapas första gången synken körs. Anropet görs i
 runbooken eller skriptet, och det går att prova med `-WhatIf` först:
 
 ```powershell
