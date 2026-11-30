@@ -42,6 +42,13 @@ koll på när rapporten ska skickas igen behöver datumet för senaste körninge
 [`MaillistSynk.ps1`][maillist-synk] har exempel på hur den informationen kan
 sparas.
 
+Alla mottagare måste vara användarkonton med postlåda i den anslutna Microsoft 365-klienten.
+Adresser i `MandatoryMomentReportRecipients` valideras mot klientens postlådor. För
+`MandatoryMomentReportRecipientsRole` hämtas medlemmens primära SMTP-adress från
+Microsoft 365-kontot som är kopplat till Scoutnet-medlemsnumret i `CustomAttribute1`.
+Rapporten skickas inte om en manuellt angiven adress inte kan kopplas till en postlåda
+i klienten.
+
 ### Inställningar för rapport
 
 | Inställning | Standard | Beskrivning |
@@ -55,7 +62,8 @@ sparas.
 | `MandatoryMomentPoliceCheckExemptMembers` | tom | Medlemsnummer som är undantagna från Registerutdrag |
 | `MandatoryMomentCourseDescription` | beskrivande text | Text som visas ovanför Trygga möten-tabellen |
 | `MandatoryMomentPoliceCheckDescription` | beskrivande text | Text som visas ovanför Registerutdrag-tabellen |
-| `MandatoryMomentReportRecipients` | tom | Mailadresser som rapporten skickas till |
+| `MandatoryMomentReportRecipients` | tom | Adresser till Microsoft 365-användarkonton som får rapporten. Adresser valideras mot klientens postlådor. |
+| `MandatoryMomentReportRecipientsRole` | tom | Scoutnet-roller vars medlemmars primära SMTP-adress i Microsoft 365 också får rapporten |
 
 ### Undantag för enskilda medlemmar
 

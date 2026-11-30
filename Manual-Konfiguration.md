@@ -63,7 +63,8 @@ Följande inställningar kan även anges som parametrar till
 | `NewUserEmailSubject`, `NewUserEmailText`, `NewUserEmailContentType` | `Text` | Välkomstbrev till medlemmens primära e-postadress. Innehållstyp är `Text` eller `Html`. |
 | `NewUserInfoEmailSubject`, `NewUserInfoEmailText`, `NewUserInfoEmailContentType` | `Text` | Informationsbrev till användarens nya adress. |
 | `DisabledAccountsAutoReplyText` | | Autosvar för avaktiverade konton. Html stöds. |
-| `MandatoryMomentReportRecipients` | tom | Mottagare av [rapporten över obligatoriska moment][moment]. |
+| `MandatoryMomentReportRecipients` | tom | Microsoft 365-användarkonton som får [rapporten över obligatoriska moment][moment]. Adresser valideras mot klientens postlådor. |
+| `MandatoryMomentReportRecipientsRole` | tom | Scoutnet-roller vars medlemmar också får rapporten till sin primära SMTP-adress i Microsoft 365. |
 | `MandatoryMomentReportFrequency` | `Monthly` | `Monthly`, `Weekly` eller `Daily`. |
 | `MandatoryMomentMinimumAge` | `15` | Åldersgräns för rapporten. |
 | `MandatoryMomentValidityYears` | `3` | Giltighetstid i år. |
