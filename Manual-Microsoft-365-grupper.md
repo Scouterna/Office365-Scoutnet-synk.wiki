@@ -256,3 +256,21 @@ visar Teams namnet på det inloggade kontot.
 [updatera-azure-script]: ../blob/master/updateraAzureOffice365ScoutnetSync.ps1
 [new-version-manual]: Ny-version
 [maillist-synk]: ../blob/master/MaillistSynk.ps1
+
+### Visa tillgängliga rollnamn
+
+`ConvertTo-SNSRoleHtml` använder medlemslistan från Scoutnets
+`api/group/memberlist`, som hämtas och cachas via konfigurationen, och skapar
+HTML-tabeller med rollnamn och användare. För `troop_roles` visas även
+avdelningen. Fragmentet kan infogas i en e-postmall:
+
+```powershell
+$roleHtml = ConvertTo-SNSRoleHtml -Configuration $conf
+$emailBody = "<html><body><h2>Tillgängliga roller</h2>$roleHtml</body></html>"
+```
+
+Rollnamnen i HTML-koden kodas så att specialtecken inte tolkas som HTML.
+Tabellerna visar en roll per rad. Användarnamnen listas i samma cell med radbrytningar.
+Raderna har växlande ljus bakgrundsfärg, mörkblå rubriker och ramar runt cellerna.
+Rubrikerna är `Roller på scoutkårsnivå` och `Roller på avdelningsnivå`.
+Den första tabellen sorteras på rollnamn; den andra sorteras först på avdelning och sedan på rollnamn.
