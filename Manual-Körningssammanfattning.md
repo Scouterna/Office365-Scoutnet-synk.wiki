@@ -56,3 +56,24 @@ skrivs av modulen, eller har ändrat loggtexterna, kan siffrorna bli noll.
 Status, fel och varningar fungerar alltid.
 
 [maillist-synk]: ../blob/master/MaillistSynk.ps1
+
+### Skapa HTML-innehåll för körningsloggen
+
+`New-SNSLogEmailBodyParameter` skapar hela hashtabellen som skickas till
+`Send-MgUserMail -BodyParameter`. Sammanfattningen kan placeras först och
+loggrader med `WARNING:` respektive `ERROR:` markeras med gul respektive röd
+bakgrund som standard. Färgerna kan anges som CSS-färgnamn eller hexvärden.
+
+```powershell
+$params = New-SNSLogEmailBodyParameter -Configuration $conf `
+    -Subject $LogEmailSubject -ToRecipients $LogEmailToAddress -IncludeRunSummary
+
+# Anpassa innehållet eller andra värden innan utskick.
+$params.Message.Body.Content = $params.Message.Body.Content.Replace('text att ändra', 'ny text')
+Send-MgUserMail -UserId $LogEmailFromAddress -BodyParameter $params
+```
+
+Utan `-IncludeRunSummary` innehåller mejlet ingen sammanfattning. Använd
+`-IncludeScoutnetRoles` för att lägga rolltabeller från `ConvertTo-SNSRoleHtml`
+efter loggen. Färger kan till exempel ändras med
+`-WarningColor '#FFF2CC' -ErrorColor '#F4CCCC'`.
